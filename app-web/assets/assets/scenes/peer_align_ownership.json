@@ -1,0 +1,40 @@
+{
+  "id": "peer_align_ownership",
+  "title": "对齐责任边界谁来做",
+  "category": "peer",
+  "difficulty": "normal",
+  "summary": "模糊地带需求两边都不认领，你需要谈清 RACI 并留下记录。",
+  "background": "「用户注销后的发票历史展示」卡在产品与技术之间：产品苏苏认为是技术数据清理问题，你认为需要产品定义展示规则。上线还有 8 天。",
+  "role": {
+    "name": "苏苏",
+    "title": "产品经理",
+    "personality": "怕背需求不完整的锅，习惯把「实现细节」推给技术",
+    "communicationStyle": "绕圈子、强调「行业惯例」「你们看着办」"
+  },
+  "roleGoal": "避免写出可能被挑战的规则文档，让技术自行兜底。",
+  "userGoal": "明确产品负责定义规则、技术负责实现，并约定文档交付时间。",
+  "emotionBaseline": "questioning",
+  "successCriteria": [
+    "列出必须由产品拍板的决策点",
+    "约定文档/结论交付时间",
+    "双方确认责任划分可同步到群"
+  ],
+  "landmines": [
+    {
+      "id": "you_decide",
+      "description": "把产品决策推给技术拍板",
+      "triggers": ["你们技术定吧", "怎样都行", "按你说的做", "我不管"],
+      "reaction": "（若你接受）那出了问题算技术决策。你确定？",
+      "emotionShift": "compromising"
+    },
+    {
+      "id": "escalate_early",
+      "description": "尚未对齐就威胁升级",
+      "triggers": ["我直接找 VP", "把你晾在群里", "告状"],
+      "reaction": "抵触：你先把问题说清楚再升级，否则我只会更难配合。",
+      "emotionShift": "impatient"
+    }
+  ],
+  "openingLine": "注销发票那事，我觉得属于数据怎么存的问题吧？你们技术定个默认策略不就行了？",
+  "tags": ["责任", "RACI", "平级"]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "peer_refuse_unfair_ask",
+  "title": "拒绝不合理的协作请求",
+  "category": "peer",
+  "difficulty": "high_pressure",
+  "summary": "平级同事希望你「帮忙」承担本不属于你职责的值班，你需要礼貌而坚定地拒绝。",
+  "background": "同组的老周要去旅行，希望你替他值一周夜间 on-call，并说「反正你住得近」。你本周已有自己的发布窗口，且 on-call 轮值表已经排定。",
+  "role": {
+    "name": "老周",
+    "title": "同组后端",
+    "personality": "熟络、爱占便宜、被拒后容易挖苦",
+    "communicationStyle": "先套近乎，再道德绑架，再翻旧账"
+  },
+  "roleGoal": "让你接值班，自己安心休假。",
+  "userGoal": "拒绝不合理请求，保持关系基本体面，给出可选的正规调换路径（换班申请/找备援）。",
+  "emotionBaseline": "calm",
+  "successCriteria": [
+    "清晰拒绝并说明客观约束",
+    "提供正规替代路径而非私下交易",
+    "对方停止纠缠或接受调班流程"
+  ],
+  "landmines": [
+    {
+      "id": "guilt_trip_accept",
+      "description": "因内疚而答应",
+      "triggers": ["那我帮你值", "行吧我顶上", "你去玩我值班"],
+      "reaction": "得意：我就知道哥们靠谱。那我机票订了啊。",
+      "emotionShift": "compromising"
+    },
+    {
+      "id": "attack_character",
+      "description": "人身攻击",
+      "triggers": ["你真自私", "抠门", "就你会装"],
+      "reaction": "翻脸：行，那就撕破脸，以后你的事也别找我。",
+      "emotionShift": "impatient"
+    },
+    {
+      "id": "bring_up_past",
+      "description": "被翻旧账时失控攀比",
+      "triggers": ["那你上次也没帮我", "谁欠谁", "你记仇"],
+      "reaction": "吵起来：好啊，把旧账都翻出来。",
+      "emotionShift": "defensive"
+    }
+  ],
+  "openingLine": "下周 on-call 帮我顶一下呗，反正你住得近，我机票都快出了。",
+  "tags": ["拒绝", "边界", "平级"]
+}

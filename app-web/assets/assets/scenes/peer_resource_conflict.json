@@ -1,0 +1,40 @@
+{
+  "id": "peer_resource_conflict",
+  "title": "协调共享设计资源冲突",
+  "category": "peer",
+  "difficulty": "normal",
+  "summary": "你和另一业务线同时需要同一位设计师，需要谈出可执行的排期共识。",
+  "background": "公司只有一名主美小雨。你的活动视觉原定本周三交付；另一条线的安卓同学阿凯说他们的改版「更紧急」已经把小雨约满。你找阿凯协调。",
+  "role": {
+    "name": "阿凯",
+    "title": "另一业务线客户端负责人",
+    "personality": "护自己项目、谈判时先抬高筹码",
+    "communicationStyle": "强调自己截止日期更硬，喜欢讨价还价"
+  },
+  "roleGoal": "尽量保住设计师本周主要时间在自己项目上。",
+  "userGoal": "谈出分割方案（时间块/优先级）或共同升级到共同上级的路径，并有书面确认点。",
+  "emotionBaseline": "calm",
+  "successCriteria": [
+    "双方公开彼此真实截止日期与影响",
+    "达成时间分割或优先级共识",
+    "约定确认人与确认时间"
+  ],
+  "landmines": [
+    {
+      "id": "claim_authority",
+      "description": "伪造上级授权抢人",
+      "triggers": ["老板已经定了给我", "你们必须让", "我有尚方宝剑"],
+      "reaction": "警惕：那就拉上老板一起说清楚，别口头假传。",
+      "emotionShift": "questioning"
+    },
+    {
+      "id": "personal_favor",
+      "description": "用私人关系绑架",
+      "triggers": ["看在朋友面子", "你欠我一次", "别这么不通人情"],
+      "reaction": "不适：工作资源别扯私人。我们谈影响面。",
+      "emotionShift": "defensive"
+    }
+  ],
+  "openingLine": "小雨这周已经排给我改版了。你们活动不是还有备用模板吗？",
+  "tags": ["资源冲突", "协作"]
+}

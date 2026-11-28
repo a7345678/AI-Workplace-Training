@@ -87,3 +87,13 @@ Web 发布始终 mock；以后若要上真模型，需服务端代理 + 鉴权�
 ## 模板来源
 
 iOS 16 / `PrivacyInfo.xcprivacy` 等上架取向参考 [ruancanghui-hub/lessdo](https://github.com/ruancanghui-hub/lessdo)，未复制其产品功能。
+
+## Cursor Apps publish
+
+Host needs `index.html` at the published root. Use folder **`app-web/`** (checked-in Flutter web release build). Rebuild before republishing:
+
+```bash
+flutter build web --release
+rm -rf app-web && mkdir app-web && cp -a build/web/. app-web/
+git add app-web && git commit && git push
+```
