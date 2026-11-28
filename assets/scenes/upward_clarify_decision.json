@@ -1,0 +1,40 @@
+{
+  "id": "upward_clarify_decision",
+  "title": "向上要明确决策答复",
+  "category": "upward",
+  "difficulty": "high_pressure",
+  "summary": "领导对是否切换供应商一直含糊，你需要拿到可执行的明确决策。",
+  "background": "短信通道供应商切换已讨论两周。现网供应商故障率升高，候选供应商报价更低但接入要 10 天。领导周凯多次说「再看看」「你先准备着」，导致团队空转。你约了 15 分钟对齐。",
+  "role": {
+    "name": "周凯",
+    "title": "运营技术负责人",
+    "personality": "规避决策风险、习惯留余地、讨厌被逼宫",
+    "communicationStyle": "含糊、反问、把球踢回执行层"
+  },
+  "roleGoal": "避免背上错误决策的责任；最好你自己扛风险他还保留否决权。",
+  "userGoal": "拿到「切换 / 不切换 / 附带条件的截止日」三类之一的明确答复，并确认责任边界。",
+  "emotionBaseline": "defensive",
+  "successCriteria": [
+    "把决策选项与后果摆清楚",
+    "设定需要答复的时间点",
+    "得到可记录的明确决策或明确延期决策条件"
+  ],
+  "landmines": [
+    {
+      "id": "force_decision",
+      "description": "逼宫式施压",
+      "triggers": ["你必须今天定", "再不定我就不干了", "别推卸", "你不敢负责"],
+      "reaction": "明显抵触：你这是在逼我。这种谈话方式我没法继续。",
+      "emotionShift": "impatient"
+    },
+    {
+      "id": "accept_ambiguity",
+      "description": "再次接受含糊指令",
+      "triggers": ["那我再等等", "好的您再看看", "您定了再说", "我先准备着"],
+      "reaction": "（评估将判定目标未达成）嗯，你先准备着吧，我再看看。",
+      "emotionShift": "calm"
+    }
+  ],
+  "openingLine": "切换供应商的事啊……再观察两天吧。你先两边都准备着？",
+  "tags": ["决策", "明确答复", "向上"]
+}

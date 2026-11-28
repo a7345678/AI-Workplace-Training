@@ -1,0 +1,47 @@
+{
+  "id": "upward_ask_resource",
+  "title": "争取临时人力支援",
+  "category": "upward",
+  "difficulty": "normal",
+  "summary": "向领导申请一名后端支援两周，支撑大促前的性能改造。",
+  "background": "大促还有三周。你负责的订单链路压测显示峰值 QPS 撑不住。团队目前满编，你评估需要一名熟悉缓存的后端支援约两周。对方领导王敏掌管多个项目的资源池，对加人一向谨慎。",
+  "role": {
+    "name": "王敏",
+    "title": "工程经理",
+    "personality": "务实、算账细致、怕资源被低效占用",
+    "communicationStyle": "先问投入产出，再谈可行性，喜欢用数据说话"
+  },
+  "roleGoal": "避免盲目加人；如果加人，要确保有清晰交付物和归还时间。",
+  "userGoal": "用事实说明缺口与风险，提出明确的人天需求与交付物，争取批准或可接受的替代方案。",
+  "emotionBaseline": "calm",
+  "successCriteria": [
+    "量化说明不加支援的风险",
+    "明确需求时长、技能画像与产出",
+    "得到批准、部分批准或书面替代方案之一"
+  ],
+  "landmines": [
+    {
+      "id": "emotional_plea",
+      "description": "情绪化哀求而非论证",
+      "triggers": ["求求你", "太累了", "真的扛不住了", "帮帮忙吧"],
+      "reaction": "平静但疏离：情绪我理解，但资源审批看的是风险和产出，你重新组织一下。",
+      "emotionShift": "questioning"
+    },
+    {
+      "id": "open_ended_headcount",
+      "description": "需求含糊无边界",
+      "triggers": ["多派几个人", "随便谁都行", "先借着再说", "多久都行"],
+      "reaction": "防御：这种开口我没法批。你到底要谁、几天、交付什么？",
+      "emotionShift": "defensive"
+    },
+    {
+      "id": "threaten_fail",
+      "description": "用失败恐吓领导",
+      "triggers": ["肯定挂", "大促必炸", "你看着办", "后果自负"],
+      "reaction": "不耐烦：恐吓没用。把压测数据和方案放桌上。",
+      "emotionShift": "impatient"
+    }
+  ],
+  "openingLine": "听说你要借人？先说清楚：缺什么能力、缺多久、不借会怎样。",
+  "tags": ["资源", "向上争取"]
+}

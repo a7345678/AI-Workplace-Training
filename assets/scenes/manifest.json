@@ -1,0 +1,14 @@
+{
+  "scenes": [
+    "upward_bad_news.json",
+    "upward_ask_resource.json",
+    "upward_refuse_overload.json",
+    "upward_negotiate_scope.json",
+    "upward_clarify_decision.json",
+    "peer_chase_progress.json",
+    "peer_blame_shift.json",
+    "peer_resource_conflict.json",
+    "peer_align_ownership.json",
+    "peer_refuse_unfair_ask.json"
+  ]
+}

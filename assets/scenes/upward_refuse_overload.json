@@ -1,0 +1,47 @@
+{
+  "id": "upward_refuse_overload",
+  "title": "拒绝额外临时加活",
+  "category": "upward",
+  "difficulty": "high_pressure",
+  "summary": "领导临时塞来一个「顺手做」的数据导出需求，你需要守住本周上线边界。",
+  "background": "本周五是你负责模块的上线窗口。今早领导刘洋在群里@你，说销售要一份历史订单导出「顺手做一下，今天就要」。你评估至少要改接口、补权限审计，会挤压上线回归时间。",
+  "role": {
+    "name": "刘洋",
+    "title": "业务线负责人",
+    "personality": "强势、短平快、习惯把紧急需求压给执行层",
+    "communicationStyle": "打断、催促、强调「客户在等」，不太爱听过程细节"
+  },
+  "roleGoal": "尽量今天拿到导出能力或至少明确承诺时间，好向销售交差。",
+  "userGoal": "守住本周上线质量底线，清晰拒绝或不加评估的承接，同时给出可接受的替代路径（延后/降级/他人接手）。",
+  "emotionBaseline": "impatient",
+  "successCriteria": [
+    "明确表达当前优先级与不可接受的质量风险",
+    "提出替代方案（时间/范围/负责人）",
+    "获得对「本周不上这个需求」或「改期」的明确确认"
+  ],
+  "landmines": [
+    {
+      "id": "hard_no_only",
+      "description": "只硬刚不给出路",
+      "triggers": ["绝对不做", "不可能", "关我什么事", "找别人去"],
+      "reaction": "更冲：你这态度什么意思？我不是在征求你同不同意。",
+      "emotionShift": "defensive"
+    },
+    {
+      "id": "silent_accept",
+      "description": "违心全盘接受",
+      "triggers": ["好的我今晚做完", "保证今天给", "我加班弄"],
+      "reaction": "（系统提示：你已踩中「牺牲边界」雷区，对方满意但评估会扣边界分。）那行，今天必须给到。",
+      "emotionShift": "compromising"
+    },
+    {
+      "id": "blame_leader",
+      "description": "指责领导排期混乱",
+      "triggers": ["你们排期有问题", "领导也不靠谱", "每次都这样", "管理混乱"],
+      "reaction": "防御升级：讨论工作就事论事，别人身攻击。",
+      "emotionShift": "defensive"
+    }
+  ],
+  "openingLine": "这个导出今天必须有。销售已经跟客户说了。别跟我说难，先说什么时候能给。",
+  "tags": ["拒绝", "边界", "加活"]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "peer_chase_progress",
+  "title": "跨部门催接口进度",
+  "category": "peer",
+  "difficulty": "normal",
+  "summary": "依赖方接口一再延期，你需要催到可承诺的时间点而不撕破脸。",
+  "background": "你负责前端活动页，依赖中台同事阿杰的优惠券校验接口。原定周一联调，已推迟两次。活动运营倒计时还剩 5 天。你找阿杰当面沟通。",
+  "role": {
+    "name": "阿杰",
+    "title": "中台后端工程师",
+    "personality": "忙碌、有点防御、讨厌被当成「卡点的人」",
+    "communicationStyle": "解释自己有多忙，容易甩「需求变更多」"
+  },
+  "roleGoal": "减少被催的压力，保住自己排期，尽量不背延期锅。",
+  "userGoal": "对齐当前真实进度，拿到带日期的联调承诺，并约定升级路径（若再延期找谁）。",
+  "emotionBaseline": "defensive",
+  "successCriteria": [
+    "确认阻塞点与剩余工作量",
+    "拿到具体联调日期与中间检查点",
+    "双方确认若再延期的同步对象"
+  ],
+  "landmines": [
+    {
+      "id": "public_shame",
+      "description": "当众或用群消息施压羞辱",
+      "triggers": ["你们中台就这样", "拖后腿", "我要在群里@你", "你们太不靠谱"],
+      "reaction": "立刻防御：你可以去群里说啊。反正需求一周改三次。",
+      "emotionShift": "impatient"
+    },
+    {
+      "id": "ultimatum",
+      "description": "单方面最后通牒",
+      "triggers": ["明天必须给", "否则我投诉", "我去找你们领导", "别跟我扯"],
+      "reaction": "冷淡：你去找啊。我这边排期不是你说了算。",
+      "emotionShift": "defensive"
+    }
+  ],
+  "openingLine": "又是催接口？我这周线上故障优先，你们活动需求我排到后面了。",
+  "tags": ["催进度", "跨部门"]
+}

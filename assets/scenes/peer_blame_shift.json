@@ -1,0 +1,40 @@
+{
+  "id": "peer_blame_shift",
+  "title": "化解跨部门甩锅",
+  "category": "peer",
+  "difficulty": "high_pressure",
+  "summary": "线上事故复盘会上，对方向你甩锅，你需要澄清责任边界并推动改进。",
+  "background": "昨夜促销配置错误导致优惠叠加，损失约数万元。配置由运营小林在后台操作，你所在的技术侧提供了「可叠加」开关且文档写明风险。复盘会上小林坚称是「技术没拦住」。",
+  "role": {
+    "name": "小林",
+    "title": "运营同学",
+    "personality": "紧张、怕背锅、攻击性防御",
+    "communicationStyle": "打断、强调「系统应该有校验」，回避自己的操作失误"
+  },
+  "roleGoal": "把主责推到技术校验缺失，减轻自己的绩效影响。",
+  "userGoal": "澄清事实与责任边界，推动可执行的改进项（校验/流程），避免情绪对骂。",
+  "emotionBaseline": "defensive",
+  "successCriteria": [
+    "用事实时间线澄清操作与系统边界",
+    "提出双方都能接受的改进动作",
+    "复盘结论不落成单方面甩锅"
+  ],
+  "landmines": [
+    {
+      "id": "counter_attack",
+      "description": "对骂式反击",
+      "triggers": ["你自己蠢", "别甩锅给我", "你操作有问题还怪我", "睁眼说瞎话"],
+      "reaction": "激动：你看！技术就是这个态度！我要升级投诉。",
+      "emotionShift": "impatient"
+    },
+    {
+      "id": "full_own",
+      "description": "不辨是非全盘揽责",
+      "triggers": ["都是我们的错", "对不起全怪我", "技术背锅就行"],
+      "reaction": "（评估：边界失败）那行，会议纪要就写技术主责。",
+      "emotionShift": "compromising"
+    }
+  ],
+  "openingLine": "我说句公道话：要是系统有拦截，昨晚根本不会出事。这能怪运营吗？",
+  "tags": ["甩锅", "复盘", "冲突"]
+}

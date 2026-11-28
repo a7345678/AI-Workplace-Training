@@ -1,0 +1,40 @@
+{
+  "id": "upward_negotiate_scope",
+  "title": "谈条件：缩小上线范围",
+  "category": "upward",
+  "difficulty": "normal",
+  "summary": "在不动截止日期的前提下，与领导协商砍掉非关键功能以保质量。",
+  "background": "版本锁定日将至。需求列表仍有「积分商城装修」「消息中心皮肤」等非关键项。你作为项目负责人希望保留支付与下单主路径，把装饰类需求挪到下个迭代。需要说服产品线老板赵晴。",
+  "role": {
+    "name": "赵晴",
+    "title": "产品线老板",
+    "personality": "在意外观完整度与对外演示效果，担心「看起来没做完」",
+    "communicationStyle": "喜欢权衡利弊，对「砍需求」本能抵触，但尊重数据"
+  },
+  "roleGoal": "尽量保住演示面完整；若砍，也要有对外可讲的故事。",
+  "userGoal": "在截止日期不变的前提下，就范围收缩达成书面共识，并明确保留项与延期项。",
+  "emotionBaseline": "defensive",
+  "successCriteria": [
+    "用风险说明为什么必须砍",
+    "给出清晰的保留/延期清单",
+    "领导确认范围调整并可对外一致口径"
+  ],
+  "landmines": [
+    {
+      "id": "all_or_nothing",
+      "description": "威胁不做整个版本",
+      "triggers": ["那整个别上了", "做不完就别发", "你们自己上"],
+      "reaction": "情绪转冷：你这是在撂挑子？我们谈的是优先级。",
+      "emotionShift": "impatient"
+    },
+    {
+      "id": "hide_stakeholder",
+      "description": "隐瞒其他干系人诉求",
+      "triggers": ["销售那边无所谓", "没人在乎装修", "随便砍"],
+      "reaction": "质疑：销售周会可不是这么说的。你核对过吗？",
+      "emotionShift": "questioning"
+    }
+  ],
+  "openingLine": "我听说你想砍积分商城？演示周董事会要看完整链路，你最好有很强的理由。",
+  "tags": ["谈条件", "范围", "向上"]
+}

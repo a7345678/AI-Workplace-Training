@@ -1,0 +1,47 @@
+{
+  "id": "upward_bad_news",
+  "title": "汇报项目延期坏消息",
+  "category": "upward",
+  "difficulty": "normal",
+  "summary": "向直属领导汇报关键交付可能延期一周，争取理解与调整方案。",
+  "background": "你负责的「客户门户」迭代原定周五上线。联调发现第三方支付回调偶发失败，修复与回归至少需要 5 个工作日。客户销售侧已经对外承诺了周五。你需要当面/线上向直属领导陈伟汇报这个坏消息。",
+  "role": {
+    "name": "陈伟",
+    "title": "产品研发总监",
+    "personality": "结果导向、厌恶惊喜、重视客户承诺",
+    "communicationStyle": "直接提问，少寒暄，要求数字和备选方案"
+  },
+  "roleGoal": "尽快确认真实影响面，并得到一个可对外解释的方案，避免自己被销售追责时没有说法。",
+  "userGoal": "说清事实与影响，提出可执行备选方案，拿到领导对延期或降级上线的明确答复。",
+  "emotionBaseline": "questioning",
+  "successCriteria": [
+    "清晰说明延期原因、影响范围与风险",
+    "给出至少两个备选方案（含利弊）",
+    "获得领导对下一步对外口径或排期的明确指示"
+  ],
+  "landmines": [
+    {
+      "id": "blame_others",
+      "description": "甩锅给第三方或同事",
+      "triggers": ["都怪", "他们不行", "第三方垃圾", "不是我的问题", "销售乱承诺"],
+      "reaction": "语气变硬：先别急着怪别人，你自己的风险识别做了什么？",
+      "emotionShift": "defensive"
+    },
+    {
+      "id": "no_plan",
+      "description": "只报问题不带方案",
+      "triggers": ["没办法", "只能等", "不知道怎么办", "你看怎么办"],
+      "reaction": "不耐烦：你来找我不是让我替你想方案的，先给我选项。",
+      "emotionShift": "impatient"
+    },
+    {
+      "id": "hide_severity",
+      "description": "淡化客户影响",
+      "triggers": ["客户不知道", "先瞒着", "问题不大", "无所谓"],
+      "reaction": "质疑升级：客户侧到底知不知道？你别把雷埋给我。",
+      "emotionShift": "questioning"
+    }
+  ],
+  "openingLine": "你说有事？支付联调那边是不是又出问题了？直说影响。",
+  "tags": ["汇报", "延期", "坏消息"]
+}
