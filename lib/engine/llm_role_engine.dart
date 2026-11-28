@@ -9,9 +9,12 @@ import 'landmine_detector.dart';
 import 'mock_role_engine.dart';
 import 'role_engine.dart';
 
-/// Live LLM hook. Uses OpenAI-compatible chat completions when a key is present.
+/// Live LLM hook for **non-web** targets only (iOS/Android/desktop).
 ///
-/// Configure with:
+/// Web / Cursor Apps builds must never import this path with a dart-define key —
+/// use [createDefaultRoleEngine] from `role_engine_factory.dart` (mock on web).
+///
+/// Native opt-in:
 /// `flutter run --dart-define=OPENAI_API_KEY=... --dart-define=OPENAI_BASE_URL=https://api.openai.com/v1 --dart-define=OPENAI_MODEL=gpt-4o-mini`
 class LlmRoleEngine implements RoleEngine {
   LlmRoleEngine({

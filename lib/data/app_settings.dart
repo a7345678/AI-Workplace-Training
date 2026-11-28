@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../engine/role_engine_factory.dart';
+
 /// In-memory settings for MVP (no persistence dependency required).
 class AppSettings extends ChangeNotifier {
   bool hintsEnabled = true;
@@ -15,6 +17,7 @@ class AppSettings extends ChangeNotifier {
     notifyListeners();
   }
 
-  static bool get hasCompileTimeApiKey =>
-      const String.fromEnvironment('OPENAI_API_KEY').isNotEmpty;
+  /// True only on native builds that compiled in OPENAI_API_KEY.
+  /// Always false on web — secrets are never read into the browser bundle.
+  static bool get hasCompileTimeApiKey => hasCompileTimeLlmKey;
 }

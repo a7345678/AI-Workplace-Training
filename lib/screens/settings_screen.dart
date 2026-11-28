@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -48,9 +49,11 @@ class SettingsScreen extends StatelessWidget {
               ListTile(
                 title: const Text('角色引擎'),
                 subtitle: Text(
-                  AppSettings.hasCompileTimeApiKey
-                      ? '已编译入 OPENAI_API_KEY → 优先走 LLM（失败回退 mock）'
-                      : '当前为本地 mock 引擎。接入真模型：\nflutter run --dart-define=OPENAI_API_KEY=...',
+                  kIsWeb
+                      ? 'Web / 发布版固定使用本地 mock 引擎（不嵌入 API 密钥）。'
+                      : (AppSettings.hasCompileTimeApiKey
+                          ? '原生构建已启用 LLM（非 Web）。密钥仅用于本机/桌面，不会打进 Web 包。'
+                          : '当前为本地 mock 引擎。真模型仅限原生：flutter run（非 web）并传入 dart-define。'),
                 ),
                 isThreeLine: true,
               ),

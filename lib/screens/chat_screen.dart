@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../assessment/mock_assessment_service.dart';
-import '../engine/llm_role_engine.dart';
 import '../engine/role_engine.dart';
+import '../engine/role_engine_factory.dart';
 import '../models/emotion.dart'; // EmotionStateX.labelZh
 import '../models/scene.dart';
 import '../models/session.dart';
@@ -36,7 +36,7 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   void initState() {
     super.initState();
-    _engine = widget.engine ?? LlmRoleEngine.fromEnvironment();
+    _engine = widget.engine ?? createDefaultRoleEngine();
     _engineMode = _engine.modeName;
     _session = PracticeSession(
       id: 's_${DateTime.now().millisecondsSinceEpoch}',

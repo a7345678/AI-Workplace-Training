@@ -16,8 +16,8 @@ Flutter iOS-ready MVP：低风险职场对话沙盒——**练临场反应，不
 1. **10 个结构化场景**（向上沟通 5 + 平级协作 5）→ `assets/scenes/*.json`  
    含：背景、角色人设、双方目标、情绪基线、成功标准、雷区、开场白。
 2. **对话引擎**（与评估分离）  
-   - 默认 **mock**：情绪状态机 + 雷区检测 + 人设回应  
-   - 可选 **LLM**：`--dart-define=OPENAI_API_KEY=...`（OpenAI-compatible；失败回退 mock）
+   - **Web / 发布版**：固定 **mock**（情绪状态机 + 雷区 + 人设）；不嵌入任何 API 密钥  
+   - **原生（可选）**：非 web 目标可用 `--dart-define=OPENAI_API_KEY=...`；失败回退 mock  
 3. **练习中提示开关**：事实-影响-诉求 / NVC；使用次数写入复盘。
 4. **复盘报告**：过程分 + 结果分、逐句标注、五维雷达、一条行动计划。
 
@@ -29,7 +29,7 @@ Flutter iOS-ready MVP：低风险职场对话沙盒——**练临场反应，不
 - 多轮对话 → `lib/screens/chat_screen.dart`
 - 复盘报告 → `lib/screens/debrief_screen.dart`
 - 场景 JSON → `assets/scenes/`
-- 角色引擎 → `lib/engine/`
+- 角色引擎 → `lib/engine/`（`role_engine_factory*.dart` 按平台分流）
 - 评估模块 → `lib/assessment/`（对话结束后才调用）
 
 ## Run
@@ -39,10 +39,16 @@ flutter pub get
 flutter run
 ```
 
-真模型（可选）：
+Web 演示（mock only）：
 
 ```bash
-flutter run \
+flutter run -d web-server --web-hostname=0.0.0.0 --web-port=8080
+```
+
+原生真模型（可选，**禁止**用于 web / Cursor Apps 发布）：
+
+```bash
+flutter run -d macos \
   --dart-define=OPENAI_API_KEY=$OPENAI_API_KEY \
   --dart-define=OPENAI_BASE_URL=https://api.openai.com/v1 \
   --dart-define=OPENAI_MODEL=gpt-4o-mini
@@ -60,13 +66,14 @@ Xcode：`open ios/Runner.xcworkspace`
 
 ## Mock vs Live AI
 
-| 能力 | Mock（默认） | Live LLM |
+| 能力 | Mock（Web / 默认） | Live LLM（仅原生） |
 | --- | --- | --- |
 | 对手回应 | 规则 + 情绪/雷区模板 | Chat Completions + 结构化 system prompt |
 | 雷区 / 情绪机 | 本地显式维护 | 本地维护后注入 prompt |
-| 复盘评分 | 规则评估（绑定原话） | 同左（MVP 未接 LLM 评分；便于口径校准） |
+| 复盘评分 | 规则评估（绑定原话） | 同左（MVP 未接 LLM 评分） |
+| 密钥 | 无 | 仅本机 dart-define；永不打进 Web 包 |
 
-无密钥时完整闭环可跑；有密钥时对话更像真人，评估仍走独立模块。
+Web 发布始终 mock；以后若要上真模型，需服务端代理 + 鉴权，而不是浏览器直连。
 
 ## App Store 下一步
 
