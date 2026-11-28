@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/app_settings.dart';
 import '../data/scene_repository.dart';
+import 'intro_screen.dart';
 import 'scene_list_screen.dart';
 import 'settings_screen.dart';
 
@@ -27,6 +28,12 @@ class _HomeShellState extends State<HomeShell> {
     return ListenableBuilder(
       listenable: widget.settings,
       builder: (context, _) {
+        if (!widget.settings.seenIntro) {
+          return IntroScreen(
+            onContinue: widget.settings.markIntroSeen,
+          );
+        }
+
         final pages = [
           SceneListScreen(
             repository: widget.sceneRepository,

@@ -8,13 +8,12 @@ import 'package:workplace_eq/models/scene.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('scene list loads Workplace EQ shell', (tester) async {
+  testWidgets('intro then scene list', (tester) async {
     await tester.pumpWidget(WorkplaceEqApp());
-    // First frame + async scene load
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.textContaining('练反应，不背答案'), findsOneWidget);
+    await tester.tap(find.text('去选场景'));
     await tester.pumpAndSettle(const Duration(seconds: 2));
-    expect(find.text('Workplace EQ'), findsWidgets);
     expect(find.textContaining('职场情商训练'), findsOneWidget);
   });
 

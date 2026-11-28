@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/scene_repository.dart';
 import '../models/scene.dart';
-import 'chat_screen.dart';
+import 'scene_primer_screen.dart';
 
 class SceneListScreen extends StatefulWidget {
   const SceneListScreen({
@@ -91,7 +91,7 @@ class _SceneListScreenState extends State<SceneListScreen> {
                     onTap: () {
                       Navigator.of(context).push(
                         MaterialPageRoute<void>(
-                          builder: (_) => ChatScreen(
+                          builder: (_) => ScenePrimerScreen(
                             scene: scene,
                             hintsEnabled: widget.hintsEnabled,
                           ),

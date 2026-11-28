@@ -6,6 +6,7 @@ import '../engine/role_engine_factory.dart';
 class AppSettings extends ChangeNotifier {
   bool hintsEnabled = true;
   bool preferLiveLlm = false;
+  bool seenIntro = false;
 
   void setHintsEnabled(bool value) {
     hintsEnabled = value;
@@ -14,6 +15,11 @@ class AppSettings extends ChangeNotifier {
 
   void setPreferLiveLlm(bool value) {
     preferLiveLlm = value;
+    notifyListeners();
+  }
+
+  void markIntroSeen() {
+    seenIntro = true;
     notifyListeners();
   }
 
