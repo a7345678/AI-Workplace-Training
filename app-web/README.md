@@ -1,7 +1,7 @@
 # Published web bundle
 
 Static output of `flutter build web --release` for Cursor Apps hosting.
-Do not put API keys here. Rebuild and replace this folder after app changes:
+Rebuild after app changes:
 
 ```bash
 flutter build web --release

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../assessment/mock_assessment_service.dart';
+import '../engine/reply_suggestions.dart';
 import '../engine/role_engine.dart';
 import '../engine/role_engine_factory.dart';
-import '../models/emotion.dart'; // EmotionStateX.labelZh
+import '../models/emotion.dart';
 import '../models/scene.dart';
 import '../models/session.dart';
 import '../widgets/hint_sheet.dart';
@@ -30,8 +31,11 @@ class _ChatScreenState extends State<ChatScreen> {
   late final PracticeSession _session;
   final _controller = TextEditingController();
   final _scroll = ScrollController();
+  final _focus = FocusNode();
   bool _busy = false;
+  bool _showComposer = false;
   String _engineMode = 'mock';
+  late List<String> _chips;
 
   @override
   void initState() {
@@ -53,20 +57,23 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
       ],
     );
+    _chips = buildReplySuggestions(_session);
   }
 
   @override
   void dispose() {
     _controller.dispose();
     _scroll.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
-  Future<void> _send() async {
-    final text = _controller.text.trim();
+  Future<void> _sendText(String raw) async {
+    final text = raw.trim();
     if (text.isEmpty || _busy) return;
     setState(() {
       _busy = true;
+      _chips = const [];
       _controller.clear();
       _session.messages.add(
         ChatMessage(
@@ -102,6 +109,7 @@ class _ChatScreenState extends State<ChatScreen> {
           emotionAfter: reply.emotion,
         ),
       );
+      _chips = buildReplySuggestions(_session);
       _busy = false;
     });
     _scrollToEnd();
@@ -142,7 +150,7 @@ class _ChatScreenState extends State<ChatScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_scroll.hasClients) return;
       _scroll.animateTo(
-        _scroll.position.maxScrollExtent + 80,
+        _scroll.position.maxScrollExtent + 120,
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOut,
       );
@@ -153,10 +161,46 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     final scene = widget.scene;
     final theme = Theme.of(context);
+    final role = scene.role;
+    final initial = role.name.isEmpty
+        ? '?'
+        : String.fromCharCode(role.name.runes.first);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(scene.title),
+        titleSpacing: 0,
+        title: Row(
+          children: [
+            CircleAvatar(
+              radius: 16,
+              backgroundColor: theme.colorScheme.primaryContainer,
+              child: Text(
+                initial,
+                style: TextStyle(
+                  color: theme.colorScheme.onPrimaryContainer,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(role.name, style: theme.textTheme.titleSmall),
+                  Text(
+                    '${role.title} · ${_session.emotion.labelZh}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
         actions: [
           if (widget.hintsEnabled)
             IconButton(
@@ -173,99 +217,222 @@ class _ChatScreenState extends State<ChatScreen> {
       body: Column(
         children: [
           Material(
-            color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+            color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${scene.role.name} · ${scene.role.title}',
-                    style: theme.textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '情绪：${_session.emotion.labelZh} · 引擎：$_engineMode'
-                    '${_session.hintUsageCount > 0 ? ' · 提示×${_session.hintUsageCount}' : ''}',
-                    style: theme.textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '你的目标：${scene.userGoal}',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              child: Text(
+                '目标：${scene.userGoal}',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
           ),
           Expanded(
             child: ListView.builder(
               controller: _scroll,
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
               itemCount: _session.messages.length + (_busy ? 1 : 0),
               itemBuilder: (context, index) {
                 if (_busy && index == _session.messages.length) {
-                  return const Padding(
-                    padding: EdgeInsets.all(8),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text('对方正在回应…'),
-                    ),
-                  );
+                  return _TypingRow(name: role.name, initial: initial);
                 }
                 final msg = _session.messages[index];
-                final mine = msg.role == MessageRole.user;
-                return Align(
-                  alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(vertical: 4),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                    constraints: BoxConstraints(
-                      maxWidth: MediaQuery.sizeOf(context).width * 0.82,
-                    ),
-                    decoration: BoxDecoration(
-                      color: mine
-                          ? theme.colorScheme.primaryContainer
-                          : theme.colorScheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Text(msg.text),
-                  ),
+                return _MessageBubble(
+                  message: msg,
+                  personaName: role.name,
+                  personaInitial: initial,
                 );
               },
             ),
           ),
+          if (!_busy && _chips.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final chip in _chips)
+                      ActionChip(
+                        label: Text(chip),
+                        labelStyle: theme.textTheme.bodyMedium,
+                        onPressed: () => _sendText(chip),
+                      ),
+                  ],
+                ),
+              ),
+            ),
           SafeArea(
             top: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _controller,
-                      minLines: 1,
-                      maxLines: 4,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _send(),
-                      decoration: const InputDecoration(
-                        hintText: '输入你的回应…',
-                        border: OutlineInputBorder(),
-                        isDense: true,
+              child: _showComposer
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _controller,
+                            focusNode: _focus,
+                            minLines: 1,
+                            maxLines: 4,
+                            textInputAction: TextInputAction.send,
+                            onSubmitted: _sendText,
+                            decoration: const InputDecoration(
+                              hintText: '自己写一句…',
+                              border: OutlineInputBorder(),
+                              isDense: true,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        IconButton.filled(
+                          onPressed: _busy
+                              ? null
+                              : () => _sendText(_controller.text),
+                          icon: const Icon(Icons.send),
+                        ),
+                      ],
+                    )
+                  : Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: _busy
+                            ? null
+                            : () {
+                                setState(() => _showComposer = true);
+                                WidgetsBinding.instance.addPostFrameCallback((_) {
+                                  _focus.requestFocus();
+                                });
+                              },
+                        icon: const Icon(Icons.edit_outlined, size: 18),
+                        label: const Text('自己写一句（可选）'),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton.filled(
-                    onPressed: _busy ? null : _send,
-                    icon: const Icon(Icons.send),
-                  ),
-                ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MessageBubble extends StatelessWidget {
+  const _MessageBubble({
+    required this.message,
+    required this.personaName,
+    required this.personaInitial,
+  });
+
+  final ChatMessage message;
+  final String personaName;
+  final String personaInitial;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final mine = message.role == MessageRole.user;
+    final bubble = Container(
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      constraints: BoxConstraints(
+        maxWidth: MediaQuery.sizeOf(context).width * 0.78,
+      ),
+      decoration: BoxDecoration(
+        color: mine
+            ? theme.colorScheme.primary
+            : theme.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.only(
+          topLeft: const Radius.circular(18),
+          topRight: const Radius.circular(18),
+          bottomLeft: Radius.circular(mine ? 18 : 4),
+          bottomRight: Radius.circular(mine ? 4 : 18),
+        ),
+      ),
+      child: Text(
+        message.text,
+        style: theme.textTheme.bodyMedium?.copyWith(
+          color: mine
+              ? theme.colorScheme.onPrimary
+              : theme.colorScheme.onSurface,
+          height: 1.35,
+        ),
+      ),
+    );
+
+    if (mine) {
+      return Align(alignment: Alignment.centerRight, child: bubble);
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          CircleAvatar(
+            radius: 14,
+            backgroundColor: theme.colorScheme.primaryContainer,
+            child: Text(
+              personaInitial,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: theme.colorScheme.onPrimaryContainer,
               ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 4, bottom: 2),
+                  child: Text(
+                    personaName,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                bubble,
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TypingRow extends StatelessWidget {
+  const _TypingRow({required this.name, required this.initial});
+
+  final String name;
+  final String initial;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 14,
+            backgroundColor: theme.colorScheme.primaryContainer,
+            child: Text(initial, style: const TextStyle(fontSize: 12)),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            '$name 正在输入…',
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],
