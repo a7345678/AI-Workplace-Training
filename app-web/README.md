@@ -1,7 +1,6 @@
 # Published web bundle
 
-Static output of `flutter build web --release` for Cursor Apps hosting.
-Rebuild after app changes:
+Static Flutter web release for Cursor Apps. Rebuild after app changes:
 
 ```bash
 flutter build web --release

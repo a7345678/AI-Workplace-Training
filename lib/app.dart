@@ -17,8 +17,6 @@ class WorkplaceEqApp extends StatelessWidget {
 
   static const String displayName = 'Workplace EQ';
   static const String bundleId = 'com.a7345678.workplaceeq';
-  static const String privacyPolicyUrl =
-      'https://example.com/workplaceeq/privacy';
 
   @override
   Widget build(BuildContext context) {

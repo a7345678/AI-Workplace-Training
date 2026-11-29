@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../app.dart';
 import '../data/app_settings.dart';
+import 'privacy_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.settings});
@@ -60,17 +61,15 @@ class SettingsScreen extends StatelessWidget {
               const Divider(),
               ListTile(
                 leading: const Icon(Icons.privacy_tip_outlined),
-                title: const Text('隐私政策 URL 占位'),
-                subtitle: Text(WorkplaceEqApp.privacyPolicyUrl),
-                onTap: () async {
-                  await Clipboard.setData(
-                    const ClipboardData(text: WorkplaceEqApp.privacyPolicyUrl),
+                title: const Text('隐私政策'),
+                subtitle: const Text('应用内说明（不跳转第三方站点）'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const PrivacyScreen(),
+                    ),
                   );
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('已复制隐私政策占位 URL')),
-                    );
-                  }
                 },
               ),
               const ListTile(
