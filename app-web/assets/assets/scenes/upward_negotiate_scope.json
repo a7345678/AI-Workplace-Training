@@ -14,10 +14,71 @@
   "roleGoal": "尽量保住演示面完整；若砍，也要有对外可讲的故事。",
   "userGoal": "在截止日期不变的前提下，就范围收缩达成书面共识，并明确保留项与延期项。",
   "emotionBaseline": "defensive",
+  "frameworks": [
+    {
+      "id": "interest_based",
+      "name": "利益谈判",
+      "nameEn": "Interest-based negotiation",
+      "summary": "区分立场（「不能砍」）与利益（演示故事、质量、日期），用保留/延期清单换共识。"
+    },
+    {
+      "id": "fact_impact_ask",
+      "name": "事实-影响-诉求",
+      "nameEn": "Fact-Impact-Ask",
+      "summary": "用质量风险事实支撑砍范围的影响，再请求确认清单与口径。"
+    }
+  ],
+  "primaryFrameworkId": "interest_based",
+  "primerLens": "本场主练利益谈判：承认对方要「演示完整」的利益，用保留主路径+延期装饰项换日期不变。",
+  "debriefLens": "复盘镜头：利益谈判。检查是否撂挑子、是否隐瞒干系人、清单是否可对外讲。",
   "successCriteria": [
-    "用风险说明为什么必须砍",
-    "给出清晰的保留/延期清单",
-    "领导确认范围调整并可对外一致口径"
+    {
+      "text": "用风险说明为什么必须砍（对齐对方利益：演示仍可讲）",
+      "frameworkId": "interest_based",
+      "anchorId": "risk_for_cut"
+    },
+    {
+      "text": "给出清晰的保留/延期清单",
+      "frameworkId": "fact_impact_ask",
+      "anchorId": "scope_list"
+    },
+    {
+      "text": "领导确认范围调整并可对外一致口径",
+      "frameworkId": "interest_based",
+      "anchorId": "shared_story"
+    }
+  ],
+  "assessmentAnchors": [
+    {
+      "id": "risk_for_cut",
+      "label": "风险论证",
+      "frameworkId": "interest_based",
+      "dimension": "persuasion",
+      "goodLooksLike": "点明主路径质量风险，并照顾演示故事",
+      "weakLooksLike": "「整个别上了」式威胁",
+      "positiveSignals": ["风险", "主路径", "支付", "质量", "演示"],
+      "negativeSignals": ["整个别上了", "做不完就别发"]
+    },
+    {
+      "id": "scope_list",
+      "label": "范围清单",
+      "frameworkId": "fact_impact_ask",
+      "dimension": "clarity",
+      "goodLooksLike": "保留/延期条目清晰",
+      "weakLooksLike": "「随便砍」无清单",
+      "positiveSignals": ["保留", "延期", "清单", "积分", "皮肤"],
+      "negativeSignals": ["随便砍", "没人在乎"]
+    },
+    {
+      "id": "shared_story",
+      "label": "对外口径",
+      "frameworkId": "interest_based",
+      "dimension": "clarity",
+      "goodLooksLike": "请确认可对外讲的故事与书面共识",
+      "weakLooksLike": "隐瞒销售诉求",
+      "positiveSignals": ["口径", "确认", "共识", "对外"],
+      "negativeSignals": ["销售那边无所谓"]
+    }
   ],
   "landmines": [
     {
@@ -25,16 +86,69 @@
       "description": "威胁不做整个版本",
       "triggers": ["那整个别上了", "做不完就别发", "你们自己上"],
       "reaction": "情绪转冷：你这是在撂挑子？我们谈的是优先级。",
-      "emotionShift": "impatient"
+      "emotionShift": "impatient",
+      "frameworkViolation": "立场对抗；利益谈判应谈优先级而非全有全无。"
     },
     {
       "id": "hide_stakeholder",
       "description": "隐瞒其他干系人诉求",
       "triggers": ["销售那边无所谓", "没人在乎装修", "随便砍"],
       "reaction": "质疑：销售周会可不是这么说的。你核对过吗？",
-      "emotionShift": "questioning"
+      "emotionShift": "questioning",
+      "frameworkViolation": "隐瞒利益相关方会破坏谈判诚信。"
+    }
+  ],
+  "replyChips": [
+    {
+      "text": "我理解董事会演示要「看起来完整」。利益上我们都要日期不变且主路径可靠。建议保留支付/下单，把积分商城装修和消息皮肤挪到下迭代。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "interest_based",
+      "why": "先认利益再提交换，而非硬砍。"
+    },
+    {
+      "text": "事实是锁定日前装饰项仍占回归带宽；影响是主路径缺陷风险上升。我想请你确认保留/延期清单。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "事实-影响-诉求支撑谈判。"
+    },
+    {
+      "text": "那整个别上了，你们自己上。",
+      "phase": "opening",
+      "quality": "weak",
+      "frameworkId": "interest_based",
+      "why": "撂挑子，踩 all_or_nothing。"
+    },
+    {
+      "text": "对外故事可以是：本版聚焦交易主路径，视觉迭代下期专场。你看这个口径能否接受？",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "interest_based",
+      "why": "给对方「可讲的故事」，照顾演示利益。"
+    },
+    {
+      "text": "销售那边无所谓装修，随便砍。",
+      "phase": "mid",
+      "quality": "weak",
+      "frameworkId": "interest_based",
+      "why": "隐瞒/轻视干系人，踩 hide_stakeholder。"
+    },
+    {
+      "text": "我不是要否定演示价值，是想在日期不变下保住可演示的主路径。我们先对清单再对口径。",
+      "phase": "deescalate",
+      "quality": "strong",
+      "frameworkId": "interest_based",
+      "why": "降防御：重申共同利益。"
+    },
+    {
+      "text": "请确认：保留项、延期项、对外口径三句话，我写成纪要你改。",
+      "phase": "closing",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "书面共识收束。"
     }
   ],
   "openingLine": "我听说你想砍积分商城？演示周董事会要看完整链路，你最好有很强的理由。",
-  "tags": ["谈条件", "范围", "向上"]
+  "tags": ["谈条件", "范围", "利益谈判"]
 }

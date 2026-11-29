@@ -14,10 +14,71 @@
   "roleGoal": "尽量保住设计师本周主要时间在自己项目上。",
   "userGoal": "谈出分割方案（时间块/优先级）或共同升级到共同上级的路径，并有书面确认点。",
   "emotionBaseline": "calm",
+  "frameworks": [
+    {
+      "id": "interest_based",
+      "name": "利益谈判",
+      "nameEn": "Interest-based negotiation",
+      "summary": "公开双方真实截止与影响，谈时间块分割或共同升级，不靠假传授权或私人绑架。"
+    },
+    {
+      "id": "fact_impact_ask",
+      "name": "事实-影响-诉求",
+      "nameEn": "Fact-Impact-Ask",
+      "summary": "摆双方截止事实与影响，请求可确认的分割或升级时点。"
+    }
+  ],
+  "primaryFrameworkId": "interest_based",
+  "primerLens": "本场主练利益谈判：公开双方截止与影响，谈时间块或共同升级——不假传老板、不扯私人面子。",
+  "debriefLens": "复盘镜头：利益谈判。检查是否伪造授权、是否用私人关系绑架。",
   "successCriteria": [
-    "双方公开彼此真实截止日期与影响",
-    "达成时间分割或优先级共识",
-    "约定确认人与确认时间"
+    {
+      "text": "双方公开彼此真实截止日期与影响",
+      "frameworkId": "interest_based",
+      "anchorId": "surface_deadlines"
+    },
+    {
+      "text": "达成时间分割或优先级共识",
+      "frameworkId": "interest_based",
+      "anchorId": "split_plan"
+    },
+    {
+      "text": "约定确认人与确认时间",
+      "frameworkId": "fact_impact_ask",
+      "anchorId": "confirm_who"
+    }
+  ],
+  "assessmentAnchors": [
+    {
+      "id": "surface_deadlines",
+      "label": "公开截止",
+      "frameworkId": "interest_based",
+      "dimension": "listening",
+      "goodLooksLike": "交换双方真实日期与业务影响",
+      "weakLooksLike": "「老板已经定了给我」",
+      "positiveSignals": ["截止", "周三", "影响", "双方", "日期"],
+      "negativeSignals": ["老板已经定了", "尚方宝剑"]
+    },
+    {
+      "id": "split_plan",
+      "label": "分割方案",
+      "frameworkId": "interest_based",
+      "dimension": "clarity",
+      "goodLooksLike": "时间块/优先级可执行",
+      "weakLooksLike": "只要求对方必须让",
+      "positiveSignals": ["分割", "半天", "优先级", "方案", "时间块"],
+      "negativeSignals": ["你们必须让"]
+    },
+    {
+      "id": "confirm_who",
+      "label": "确认点",
+      "frameworkId": "fact_impact_ask",
+      "dimension": "clarity",
+      "goodLooksLike": "确认人+时间，或共同升级",
+      "weakLooksLike": "靠朋友面子私下定",
+      "positiveSignals": ["确认", "纪要", "上级", "几点"],
+      "negativeSignals": ["看在朋友面子", "你欠我一次"]
+    }
   ],
   "landmines": [
     {
@@ -25,16 +86,69 @@
       "description": "伪造上级授权抢人",
       "triggers": ["老板已经定了给我", "你们必须让", "我有尚方宝剑"],
       "reaction": "警惕：那就拉上老板一起说清楚，别口头假传。",
-      "emotionShift": "questioning"
+      "emotionShift": "questioning",
+      "frameworkViolation": "利益谈判依赖透明；伪造授权摧毁信任。"
     },
     {
       "id": "personal_favor",
       "description": "用私人关系绑架",
       "triggers": ["看在朋友面子", "你欠我一次", "别这么不通人情"],
       "reaction": "不适：工作资源别扯私人。我们谈影响面。",
-      "emotionShift": "defensive"
+      "emotionShift": "defensive",
+      "frameworkViolation": "把工作资源私人化，偏离利益与影响谈判。"
+    }
+  ],
+  "replyChips": [
+    {
+      "text": "我们先公开双方真实截止：我这边活动视觉周三要交付，影响是活动无法上线；你这边改版截止和影响是什么？",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "interest_based",
+      "why": "先交换利益相关事实，再谈分割。"
+    },
+    {
+      "text": "建议按时间块分割小雨本周：例如你前半、我周三前视觉定稿；若谈不拢，下午共同找上级确认优先级。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "interest_based",
+      "why": "双路径：分割或升级。"
+    },
+    {
+      "text": "老板已经定了给我，你们必须让。",
+      "phase": "opening",
+      "quality": "weak",
+      "frameworkId": "interest_based",
+      "why": "伪造授权，踩 claim_authority。"
+    },
+    {
+      "text": "工作资源按影响面排，不靠口头尚方宝剑。你能否确认一个可写进日历的分割，或我们约共同上级？",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "拉回事实与可确认诉求。"
+    },
+    {
+      "text": "看在朋友面子，你欠我一次，别这么不通人情。",
+      "phase": "mid",
+      "quality": "weak",
+      "frameworkId": "interest_based",
+      "why": "私人绑架，踩 personal_favor。"
+    },
+    {
+      "text": "我理解你也要保改版。我们不是在抢人打架，是要对齐影响后分割或升级。",
+      "phase": "deescalate",
+      "quality": "strong",
+      "frameworkId": "interest_based",
+      "why": "降对抗，重申共同程序。"
+    },
+    {
+      "text": "请确认：时间块怎么分、谁在何时书面确认；我发纪要。",
+      "phase": "closing",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "确认点收束。"
     }
   ],
   "openingLine": "小雨这周已经排给我改版了。你们活动不是还有备用模板吗？",
-  "tags": ["资源冲突", "协作"]
+  "tags": ["资源冲突", "利益谈判"]
 }

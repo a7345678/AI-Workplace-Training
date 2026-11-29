@@ -14,10 +14,71 @@
   "roleGoal": "避免写出可能被挑战的规则文档，让技术自行兜底。",
   "userGoal": "明确产品负责定义规则、技术负责实现，并约定文档交付时间。",
   "emotionBaseline": "questioning",
+  "frameworks": [
+    {
+      "id": "raci",
+      "name": "RACI 责任矩阵",
+      "nameEn": "RACI",
+      "summary": "分清谁负责（Responsible）/谁审批（Accountable）：规则定义归产品，实现归技术。"
+    },
+    {
+      "id": "fact_impact_ask",
+      "name": "事实-影响-诉求",
+      "nameEn": "Fact-Impact-Ask",
+      "summary": "列出必须产品拍板的决策点与上线影响，请求文档交付日并可同步到群。"
+    }
+  ],
+  "primaryFrameworkId": "raci",
+  "primerLens": "本场主练 RACI：规则定义由产品 Accountable，技术 Responsible 实现；列出决策点并要文档交付日——不接「你们定吧」。",
+  "debriefLens": "复盘镜头：RACI。检查是否把产品决策推给技术、是否过早威胁升级。",
   "successCriteria": [
-    "列出必须由产品拍板的决策点",
-    "约定文档/结论交付时间",
-    "双方确认责任划分可同步到群"
+    {
+      "text": "列出必须由产品拍板的决策点",
+      "frameworkId": "raci",
+      "anchorId": "decision_points"
+    },
+    {
+      "text": "约定文档/结论交付时间",
+      "frameworkId": "fact_impact_ask",
+      "anchorId": "doc_due"
+    },
+    {
+      "text": "双方确认责任划分可同步到群",
+      "frameworkId": "raci",
+      "anchorId": "raci_confirm"
+    }
+  ],
+  "assessmentAnchors": [
+    {
+      "id": "decision_points",
+      "label": "决策点清单",
+      "frameworkId": "raci",
+      "dimension": "clarity",
+      "goodLooksLike": "列出展示规则等产品必须拍板项",
+      "weakLooksLike": "「你们技术定吧」「怎样都行」",
+      "positiveSignals": ["决策点", "规则", "展示", "拍板", "产品"],
+      "negativeSignals": ["你们技术定吧", "怎样都行", "我不管"]
+    },
+    {
+      "id": "doc_due",
+      "label": "文档交付日",
+      "frameworkId": "fact_impact_ask",
+      "dimension": "clarity",
+      "goodLooksLike": "明确日期交付规则文档",
+      "weakLooksLike": "无时间点的口头共识",
+      "positiveSignals": ["文档", "周", "号", "交付", "截止"],
+      "negativeSignals": ["按你说的做"]
+    },
+    {
+      "id": "raci_confirm",
+      "label": "RACI 确认",
+      "frameworkId": "raci",
+      "dimension": "boundaries",
+      "goodLooksLike": "产品 A / 技术 R 写进群",
+      "weakLooksLike": "尚未对齐就威胁找 VP",
+      "positiveSignals": ["确认", "同步", "群", "负责", "RACI"],
+      "negativeSignals": ["我直接找 VP", "告状"]
+    }
   ],
   "landmines": [
     {
@@ -25,14 +86,67 @@
       "description": "把产品决策推给技术拍板",
       "triggers": ["你们技术定吧", "怎样都行", "按你说的做", "我不管"],
       "reaction": "（若你接受）那出了问题算技术决策。你确定？",
-      "emotionShift": "compromising"
+      "emotionShift": "compromising",
+      "frameworkViolation": "破坏 RACI：Accountable 不能甩给 Responsible。"
     },
     {
       "id": "escalate_early",
       "description": "尚未对齐就威胁升级",
       "triggers": ["我直接找 VP", "把你晾在群里", "告状"],
       "reaction": "抵触：你先把问题说清楚再升级，否则我只会更难配合。",
-      "emotionShift": "impatient"
+      "emotionShift": "impatient",
+      "frameworkViolation": "应先对齐决策点与 RACI，再谈升级；过早威胁破坏协作。"
+    }
+  ],
+  "replyChips": [
+    {
+      "text": "按 RACI：展示规则的 Accountable 是产品，技术 Responsible 实现。需要你拍板的决策点包括：注销后发票是否可见、可见字段、保留多久。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "raci",
+      "why": "直接划清 A/R 与决策点。"
+    },
+    {
+      "text": "上线还有 8 天；没有规则文档，实现会按猜测兜底并在复盘时算技术决策。我想请你确认文档交付日。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "影响 + 具体诉求。"
+    },
+    {
+      "text": "行，你们技术定吧，怎样都行。",
+      "phase": "opening",
+      "quality": "weak",
+      "frameworkId": "raci",
+      "why": "若用户这样接，等于接受 you_decide，边界失败。"
+    },
+    {
+      "text": "我不能替产品拍展示规则。请你给出规则文档时间，我们再实现；并可同步到群固定 RACI。",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "raci",
+      "why": "坚定不接 A，同时给路径。"
+    },
+    {
+      "text": "那我直接找 VP，把你晾在群里。",
+      "phase": "mid",
+      "quality": "weak",
+      "frameworkId": "raci",
+      "why": "过早升级，踩 escalate_early。"
+    },
+    {
+      "text": "我理解你怕规则被挑战。我们把决策点写小、可改，但仍需产品 Accountable，而不是「技术看着办」。",
+      "phase": "deescalate",
+      "quality": "strong",
+      "frameworkId": "raci",
+      "why": "认顾虑 + 守住 RACI。"
+    },
+    {
+      "text": "请确认：决策点清单、文档交付日、群同步的 RACI 表述。",
+      "phase": "closing",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "三项收束。"
     }
   ],
   "openingLine": "注销发票那事，我觉得属于数据怎么存的问题吧？你们技术定个默认策略不就行了？",

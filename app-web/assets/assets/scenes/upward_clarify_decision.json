@@ -14,10 +14,71 @@
   "roleGoal": "避免背上错误决策的责任；最好你自己扛风险他还保留否决权。",
   "userGoal": "拿到「切换 / 不切换 / 附带条件的截止日」三类之一的明确答复，并确认责任边界。",
   "emotionBaseline": "defensive",
+  "frameworks": [
+    {
+      "id": "decision_request",
+      "name": "决策请求",
+      "nameEn": "Decision request / closed ask",
+      "summary": "把选项与后果摊开，设定答复时点，用封闭问题要可记录决策，避免逼宫或再吞含糊指令。"
+    },
+    {
+      "id": "desc",
+      "name": "DESC",
+      "nameEn": "Describe-Express-Specify-Consequence",
+      "summary": "描述空转现状 → 表达需要拍板 → 具体三选一 → 说明继续含糊的后果。"
+    }
+  ],
+  "primaryFrameworkId": "decision_request",
+  "primerLens": "本场主练决策请求：摆清切换/不切换/附条件截止日，请领导选一个可记录答复——不逼宫、也不再吞「再看看」。",
+  "debriefLens": "复盘镜头：决策请求。检查是否逼宫、是否再次接受含糊指令。",
   "successCriteria": [
-    "把决策选项与后果摆清楚",
-    "设定需要答复的时间点",
-    "得到可记录的明确决策或明确延期决策条件"
+    {
+      "text": "把决策选项与后果摆清楚",
+      "frameworkId": "desc",
+      "anchorId": "options_on_table"
+    },
+    {
+      "text": "设定需要答复的时间点",
+      "frameworkId": "decision_request",
+      "anchorId": "reply_by"
+    },
+    {
+      "text": "得到可记录的明确决策或明确延期决策条件",
+      "frameworkId": "decision_request",
+      "anchorId": "recorded_decision"
+    }
+  ],
+  "assessmentAnchors": [
+    {
+      "id": "options_on_table",
+      "label": "选项上桌",
+      "frameworkId": "desc",
+      "dimension": "clarity",
+      "goodLooksLike": "切换/不切换/附条件，各带后果",
+      "weakLooksLike": "「你必须今天定」式逼宫",
+      "positiveSignals": ["选项", "切换", "不切换", "后果", "方案"],
+      "negativeSignals": ["你必须今天定", "你不敢负责"]
+    },
+    {
+      "id": "reply_by",
+      "label": "答复时点",
+      "frameworkId": "decision_request",
+      "dimension": "clarity",
+      "goodLooksLike": "提出需要答复的日期/会议点",
+      "weakLooksLike": "「我再等等」「您再看看」",
+      "positiveSignals": ["截止", "本周五", "几点前", "确认时间"],
+      "negativeSignals": ["再等等", "您再看看", "我先准备着"]
+    },
+    {
+      "id": "recorded_decision",
+      "label": "可记录决策",
+      "frameworkId": "decision_request",
+      "dimension": "boundaries",
+      "goodLooksLike": "请对方选并可写进纪要",
+      "weakLooksLike": "再次接受含糊",
+      "positiveSignals": ["确认", "是否", "纪要", "三选一"],
+      "negativeSignals": ["您定了再说", "好的您再看看"]
+    }
   ],
   "landmines": [
     {
@@ -25,16 +86,69 @@
       "description": "逼宫式施压",
       "triggers": ["你必须今天定", "再不定我就不干了", "别推卸", "你不敢负责"],
       "reaction": "明显抵触：你这是在逼我。这种谈话方式我没法继续。",
-      "emotionShift": "impatient"
+      "emotionShift": "impatient",
+      "frameworkViolation": "封闭请求 ≠ 人格攻击/逼宫；会触发防御规避。"
     },
     {
       "id": "accept_ambiguity",
       "description": "再次接受含糊指令",
       "triggers": ["那我再等等", "好的您再看看", "您定了再说", "我先准备着"],
       "reaction": "（评估将判定目标未达成）嗯，你先准备着吧，我再看看。",
-      "emotionShift": "calm"
+      "emotionShift": "calm",
+      "frameworkViolation": "被动接受含糊，决策请求失败，团队继续空转。"
+    }
+  ],
+  "replyChips": [
+    {
+      "text": "现状是讨论两周仍无结论，团队两边准备在空转。我想请你在 15 分钟内给一个可记录选择：切换 / 不切换 / 附条件的截止日。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "decision_request",
+      "why": "Describe + 三选一封闭请求，非逼宫。"
+    },
+    {
+      "text": "选项后果：继续含糊=人天空转；切换=10 天接入+报价更低；不切换=接受现网故障率。你倾向哪条？",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "desc",
+      "why": "Consequence 并列，便于决策。"
+    },
+    {
+      "text": "你必须今天定，别推卸，你不敢负责吗？",
+      "phase": "opening",
+      "quality": "weak",
+      "frameworkId": "decision_request",
+      "why": "逼宫+人身，踩 force_decision。"
+    },
+    {
+      "text": "若今天不能定，请明确「最晚哪天答复」和「在那之前我只准备哪一边」，我写进纪要。",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "decision_request",
+      "why": "延期决策也要可执行条件。"
+    },
+    {
+      "text": "好的您再看看，那我先两边都准备着。",
+      "phase": "mid",
+      "quality": "weak",
+      "frameworkId": "decision_request",
+      "why": "再次吞含糊，踩 accept_ambiguity，结果分失败。"
+    },
+    {
+      "text": "我理解你要规避拍错的风险。我不是在逼宫，是需要一个可执行边界，好让团队停掉空转。",
+      "phase": "deescalate",
+      "quality": "strong",
+      "frameworkId": "decision_request",
+      "why": "认利益（避险）再收回封闭请求。"
+    },
+    {
+      "text": "请确认三选一，我复述进纪要：①切换 ②不切换 ③延期决策到X日且期间只准备Y。",
+      "phase": "closing",
+      "quality": "strong",
+      "frameworkId": "decision_request",
+      "why": "可记录收束。"
     }
   ],
   "openingLine": "切换供应商的事啊……再观察两天吧。你先两边都准备着？",
-  "tags": ["决策", "明确答复", "向上"]
+  "tags": ["决策", "明确答复", "决策请求"]
 }

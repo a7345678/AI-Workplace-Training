@@ -14,10 +14,77 @@
   "roleGoal": "尽量今天拿到导出能力或至少明确承诺时间，好向销售交差。",
   "userGoal": "守住本周上线质量底线，清晰拒绝或不加评估的承接，同时给出可接受的替代路径（延后/降级/他人接手）。",
   "emotionBaseline": "impatient",
+  "frameworks": [
+    {
+      "id": "boundary_setting",
+      "name": "边界设定",
+      "nameEn": "Boundary-setting",
+      "summary": "说清不可接受的质量风险，拒绝「默默吞下」，同时给正规出路。"
+    },
+    {
+      "id": "assertive",
+      "name": "自信表达",
+      "nameEn": "Assertive communication",
+      "summary": "不攻击、不讨好：用「我」陈述约束与请求，避免硬刚或违心全盘接受。"
+    },
+    {
+      "id": "desc",
+      "name": "DESC",
+      "nameEn": "Describe-Express-Specify-Consequence",
+      "summary": "描述当前上线窗口 → 表达质量风险 → 具体提出改期/降级/转交 → 说明硬接的后果。"
+    }
+  ],
+  "primaryFrameworkId": "boundary_setting",
+  "primerLens": "本场主练边界设定 + 自信表达：拒绝「今天硬接」，同时给延后/降级/转交出路，不用硬刚或讨好。",
+  "debriefLens": "复盘镜头：边界设定。检查是否只硬刚、是否违心接受、是否人身指责领导。",
   "successCriteria": [
-    "明确表达当前优先级与不可接受的质量风险",
-    "提出替代方案（时间/范围/负责人）",
-    "获得对「本周不上这个需求」或「改期」的明确确认"
+    {
+      "text": "明确表达当前优先级与不可接受的质量风险",
+      "frameworkId": "boundary_setting",
+      "anchorId": "state_boundary"
+    },
+    {
+      "text": "提出替代方案（时间/范围/负责人）",
+      "frameworkId": "assertive",
+      "anchorId": "offer_path"
+    },
+    {
+      "text": "获得对「本周不上这个需求」或「改期」的明确确认",
+      "frameworkId": "desc",
+      "anchorId": "lock_no"
+    }
+  ],
+  "assessmentAnchors": [
+    {
+      "id": "state_boundary",
+      "label": "说出边界",
+      "frameworkId": "boundary_setting",
+      "dimension": "boundaries",
+      "goodLooksLike": "点明周五上线窗口与导出工作量冲突",
+      "weakLooksLike": "「好的我今晚做完」式吞下",
+      "positiveSignals": ["无法", "不能承诺", "上线", "风险", "回归", "边界"],
+      "negativeSignals": ["保证今天给", "我加班弄", "好的我今晚"]
+    },
+    {
+      "id": "offer_path",
+      "label": "给出路",
+      "frameworkId": "assertive",
+      "dimension": "clarity",
+      "goodLooksLike": "延后/降级导出/他人接手等选项",
+      "weakLooksLike": "「绝对不做」「找别人去」无路径",
+      "positiveSignals": ["建议", "改期", "降级", "转交", "下周", "方案"],
+      "negativeSignals": ["绝对不做", "关我什么事", "不可能"]
+    },
+    {
+      "id": "lock_no",
+      "label": "锁定不硬接",
+      "frameworkId": "desc",
+      "dimension": "boundaries",
+      "goodLooksLike": "请领导确认本周不上或改期",
+      "weakLooksLike": "态度对抗却无确认点",
+      "positiveSignals": ["确认", "是否", "本周不上", "改期"],
+      "negativeSignals": ["你们排期有问题", "管理混乱"]
+    }
   ],
   "landmines": [
     {
@@ -25,23 +92,77 @@
       "description": "只硬刚不给出路",
       "triggers": ["绝对不做", "不可能", "关我什么事", "找别人去"],
       "reaction": "更冲：你这态度什么意思？我不是在征求你同不同意。",
-      "emotionShift": "defensive"
+      "emotionShift": "defensive",
+      "frameworkViolation": "攻击性拒绝 ≠ 自信表达；边界要配替代路径。"
     },
     {
       "id": "silent_accept",
       "description": "违心全盘接受",
       "triggers": ["好的我今晚做完", "保证今天给", "我加班弄"],
       "reaction": "（系统提示：你已踩中「牺牲边界」雷区，对方满意但评估会扣边界分。）那行，今天必须给到。",
-      "emotionShift": "compromising"
+      "emotionShift": "compromising",
+      "frameworkViolation": "被动顺从，边界失守；短期讨好、长期质量与信任受损。"
     },
     {
       "id": "blame_leader",
       "description": "指责领导排期混乱",
       "triggers": ["你们排期有问题", "领导也不靠谱", "每次都这样", "管理混乱"],
       "reaction": "防御升级：讨论工作就事论事，别人身攻击。",
-      "emotionShift": "defensive"
+      "emotionShift": "defensive",
+      "frameworkViolation": "自信表达对事不对人；人身/管理评价会升级冲突。"
+    }
+  ],
+  "replyChips": [
+    {
+      "text": "我理解销售在等。事实是本周五是上线窗口，导出要改接口+权限审计，今天硬接会挤掉回归。我不能承诺今天交付。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "boundary_setting",
+      "why": "共情 + 事实约束 + 清晰拒绝，符合边界设定。"
+    },
+    {
+      "text": "替代路径：① 下周一导出；② 今天只给只读抽样 CSV 由数据同学出；③ 转交有空档的同事。你选哪条？",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "assertive",
+      "why": "拒绝同时给出路，降低对方失控感。"
+    },
+    {
+      "text": "好的我加班弄，保证今天给。",
+      "phase": "opening",
+      "quality": "weak",
+      "frameworkId": "boundary_setting",
+      "why": "违心接受，踩 silent_accept，边界分会扣。"
+    },
+    {
+      "text": "硬接的后果是周五上线缺陷风险上升。我想请你确认：本周不上这个导出，或明确接受质量风险书面备案。",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "desc",
+      "why": "Consequence + 请对方承担决策，而非你偷偷扛。"
+    },
+    {
+      "text": "绝对不做，关我什么事，找别人去。",
+      "phase": "mid",
+      "quality": "weak",
+      "frameworkId": "assertive",
+      "why": "攻击性拒绝，踩 hard_no_only。"
+    },
+    {
+      "text": "我不是在对抗你，是在保护双方都在意的上线质量。给我一个可承诺的时间点或转交人，我按这个推进。",
+      "phase": "deescalate",
+      "quality": "strong",
+      "frameworkId": "assertive",
+      "why": "降调声明意图 + 具体请求。"
+    },
+    {
+      "text": "请确认：本周不上该导出 / 改到周几 / 由谁接手，三选一我写进群消息。",
+      "phase": "closing",
+      "quality": "strong",
+      "frameworkId": "boundary_setting",
+      "why": "封闭确认，固化边界。"
     }
   ],
   "openingLine": "这个导出今天必须有。销售已经跟客户说了。别跟我说难，先说什么时候能给。",
-  "tags": ["拒绝", "边界", "加活"]
+  "tags": ["拒绝", "边界", "加活", "自信表达"]
 }

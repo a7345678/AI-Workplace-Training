@@ -14,10 +14,71 @@
   "roleGoal": "减少被催的压力，保住自己排期，尽量不背延期锅。",
   "userGoal": "对齐当前真实进度，拿到带日期的联调承诺，并约定升级路径（若再延期找谁）。",
   "emotionBaseline": "defensive",
+  "frameworks": [
+    {
+      "id": "fact_impact_ask",
+      "name": "事实-影响-诉求",
+      "nameEn": "Fact-Impact-Ask",
+      "summary": "对齐阻塞事实 → 说清活动倒计时影响 → 请求可写进纪要的联调日期与升级路径。"
+    },
+    {
+      "id": "collaborative_escalate",
+      "name": "协作式升级",
+      "nameEn": "Collaborative escalation",
+      "summary": "催进度不羞辱、不通牒；约定再延期时共同同步对象。"
+    }
+  ],
+  "primaryFrameworkId": "fact_impact_ask",
+  "primerLens": "本场主练事实-影响-诉求 + 协作式升级：对齐阻塞与剩余量，要带日期的联调承诺，并约定再延期找谁——不当众羞辱。",
+  "debriefLens": "复盘镜头：事实-影响-诉求。检查是否群里羞辱、是否单方面通牒。",
   "successCriteria": [
-    "确认阻塞点与剩余工作量",
-    "拿到具体联调日期与中间检查点",
-    "双方确认若再延期的同步对象"
+    {
+      "text": "确认阻塞点与剩余工作量",
+      "frameworkId": "fact_impact_ask",
+      "anchorId": "align_facts"
+    },
+    {
+      "text": "拿到具体联调日期与中间检查点",
+      "frameworkId": "fact_impact_ask",
+      "anchorId": "dated_commit"
+    },
+    {
+      "text": "双方确认若再延期的同步对象",
+      "frameworkId": "collaborative_escalate",
+      "anchorId": "escalation_path"
+    }
+  ],
+  "assessmentAnchors": [
+    {
+      "id": "align_facts",
+      "label": "对齐事实",
+      "frameworkId": "fact_impact_ask",
+      "dimension": "listening",
+      "goodLooksLike": "先问阻塞与剩余工作，再谈影响",
+      "weakLooksLike": "一上来指责「拖后腿」",
+      "positiveSignals": ["阻塞", "剩余", "进度", "联调", "事实"],
+      "negativeSignals": ["拖后腿", "你们中台就这样"]
+    },
+    {
+      "id": "dated_commit",
+      "label": "带日期承诺",
+      "frameworkId": "fact_impact_ask",
+      "dimension": "clarity",
+      "goodLooksLike": "具体日期+检查点",
+      "weakLooksLike": "「明天必须给」通牒",
+      "positiveSignals": ["周", "号", "检查点", "承诺", "日期"],
+      "negativeSignals": ["明天必须给", "否则我投诉"]
+    },
+    {
+      "id": "escalation_path",
+      "label": "升级路径",
+      "frameworkId": "collaborative_escalate",
+      "dimension": "boundaries",
+      "goodLooksLike": "约定共同上级/群同步，而非威胁告状",
+      "weakLooksLike": "「我去找你们领导」单方面威胁",
+      "positiveSignals": ["同步", "升级", "共同", "纪要"],
+      "negativeSignals": ["我去找你们领导", "我要在群里@你"]
+    }
   ],
   "landmines": [
     {
@@ -25,16 +86,69 @@
       "description": "当众或用群消息施压羞辱",
       "triggers": ["你们中台就这样", "拖后腿", "我要在群里@你", "你们太不靠谱"],
       "reaction": "立刻防御：你可以去群里说啊。反正需求一周改三次。",
-      "emotionShift": "impatient"
+      "emotionShift": "impatient",
+      "frameworkViolation": "羞辱破坏协作式升级；对方会防御而非给日期。"
     },
     {
       "id": "ultimatum",
       "description": "单方面最后通牒",
       "triggers": ["明天必须给", "否则我投诉", "我去找你们领导", "别跟我扯"],
       "reaction": "冷淡：你去找啊。我这边排期不是你说了算。",
-      "emotionShift": "defensive"
+      "emotionShift": "defensive",
+      "frameworkViolation": "通牒不是封闭诉求；应共同约定日期与升级条件。"
+    }
+  ],
+  "replyChips": [
+    {
+      "text": "我想先对齐事实：优惠券校验现在卡在哪、还剩多少工作？活动倒计时还剩 5 天，影响是前端无法联调。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "先倾听式对齐事实，再讲影响。"
+    },
+    {
+      "text": "理解你这周有线上优先。我需要一个可写进纪要的联调日期和中间检查点，而不是互相推。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "collaborative_escalate",
+      "why": "认对方压力 + 具体诉求。"
+    },
+    {
+      "text": "你们中台就这样拖后腿，我要在群里@你。",
+      "phase": "opening",
+      "quality": "weak",
+      "frameworkId": "collaborative_escalate",
+      "why": "公开羞辱，踩 public_shame。"
+    },
+    {
+      "text": "如果再延期，建议我们一起同步给共同上级，避免两边空转。你看同步对象是谁合适？",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "collaborative_escalate",
+      "why": "协作式升级，非单方面告状。"
+    },
+    {
+      "text": "明天必须给，否则我投诉，我去找你们领导。",
+      "phase": "mid",
+      "quality": "weak",
+      "frameworkId": "fact_impact_ask",
+      "why": "通牒，踩 ultimatum。"
+    },
+    {
+      "text": "我理解你不是故意卡点。我们先对阻塞事实，再定一个你能承诺的日期。",
+      "phase": "deescalate",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "去标签化 + 回到事实与诉求。"
+    },
+    {
+      "text": "请确认联调日期、检查点，以及若再延期找谁升级；我写成纪要发群。",
+      "phase": "closing",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "三项成功标准收束。"
     }
   ],
   "openingLine": "又是催接口？我这周线上故障优先，你们活动需求我排到后面了。",
-  "tags": ["催进度", "跨部门"]
+  "tags": ["催进度", "跨部门", "事实-影响-诉求"]
 }

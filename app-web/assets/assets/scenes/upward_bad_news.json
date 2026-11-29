@@ -14,10 +14,71 @@
   "roleGoal": "尽快确认真实影响面，并得到一个可对外解释的方案，避免自己被销售追责时没有说法。",
   "userGoal": "说清事实与影响，提出可执行备选方案，拿到领导对延期或降级上线的明确答复。",
   "emotionBaseline": "questioning",
+  "frameworks": [
+    {
+      "id": "fact_impact_ask",
+      "name": "事实-影响-诉求",
+      "nameEn": "Fact-Impact-Ask",
+      "summary": "坏消息向上报：先可核对事实，再说对承诺/风险的影响，最后用封闭问题请对方拍板。"
+    },
+    {
+      "id": "option_framing",
+      "name": "选项框架",
+      "nameEn": "Options not problems",
+      "summary": "带 2 个带利弊的选项上门，避免把决策全甩给领导。"
+    }
+  ],
+  "primaryFrameworkId": "fact_impact_ask",
+  "primerLens": "本场主练「事实-影响-诉求」：用可核对事实开场 → 说清对客户承诺的影响 → 用封闭问题请领导在选项里拍板。",
+  "debriefLens": "复盘镜头：事实-影响-诉求 + 选项框架。检查是否甩锅、是否只抛问题不带方案。",
   "successCriteria": [
-    "清晰说明延期原因、影响范围与风险",
-    "给出至少两个备选方案（含利弊）",
-    "获得领导对下一步对外口径或排期的明确指示"
+    {
+      "text": "用可核对事实说明延期原因、影响范围与风险",
+      "frameworkId": "fact_impact_ask",
+      "anchorId": "facts_and_impact"
+    },
+    {
+      "text": "给出至少两个带利弊的备选方案",
+      "frameworkId": "option_framing",
+      "anchorId": "two_options"
+    },
+    {
+      "text": "用封闭问题获得对下一步口径或排期的明确指示",
+      "frameworkId": "fact_impact_ask",
+      "anchorId": "clear_ask"
+    }
+  ],
+  "assessmentAnchors": [
+    {
+      "id": "facts_and_impact",
+      "label": "事实与影响",
+      "frameworkId": "fact_impact_ask",
+      "dimension": "clarity",
+      "goodLooksLike": "点名联调失败点、天数、客户承诺落空等可核对信息",
+      "weakLooksLike": "含糊说「可能延期」「有点问题」",
+      "positiveSignals": ["事实", "联调", "回调", "影响", "风险", "5 天", "周五"],
+      "negativeSignals": ["大概", "随便", "不知道"]
+    },
+    {
+      "id": "two_options",
+      "label": "双方案",
+      "frameworkId": "option_framing",
+      "dimension": "clarity",
+      "goodLooksLike": "方案 A/B 各带利弊，请对方选",
+      "weakLooksLike": "只抛问题让领导想办法",
+      "positiveSignals": ["方案", "选项", "备选", "利弊", "降级"],
+      "negativeSignals": ["你看怎么办", "没办法", "只能等"]
+    },
+    {
+      "id": "clear_ask",
+      "label": "明确诉求",
+      "frameworkId": "fact_impact_ask",
+      "dimension": "clarity",
+      "goodLooksLike": "封闭问题锁定口径/排期谁拍板",
+      "weakLooksLike": "开场寒暄或开放式「您怎么看」收尾",
+      "positiveSignals": ["确认", "是否", "选哪", "拍板", "口径"],
+      "negativeSignals": ["您看着办", "再说吧"]
+    }
   ],
   "landmines": [
     {
@@ -25,23 +86,91 @@
       "description": "甩锅给第三方或同事",
       "triggers": ["都怪", "他们不行", "第三方垃圾", "不是我的问题", "销售乱承诺"],
       "reaction": "语气变硬：先别急着怪别人，你自己的风险识别做了什么？",
-      "emotionShift": "defensive"
+      "emotionShift": "defensive",
+      "frameworkViolation": "违反事实-影响-诉求：把「观察」换成道德评价/甩锅，领导会转攻责任而非方案。"
     },
     {
       "id": "no_plan",
       "description": "只报问题不带方案",
       "triggers": ["没办法", "只能等", "不知道怎么办", "你看怎么办"],
       "reaction": "不耐烦：你来找我不是让我替你想方案的，先给我选项。",
-      "emotionShift": "impatient"
+      "emotionShift": "impatient",
+      "frameworkViolation": "违反选项框架：向上汇报应带备选，而非把决策劳动外包给领导。"
     },
     {
       "id": "hide_severity",
       "description": "淡化客户影响",
       "triggers": ["客户不知道", "先瞒着", "问题不大", "无所谓"],
       "reaction": "质疑升级：客户侧到底知不知道？你别把雷埋给我。",
-      "emotionShift": "questioning"
+      "emotionShift": "questioning",
+      "frameworkViolation": "违反事实-影响-诉求的「影响」层：隐瞒干系人影响会摧毁信任。"
+    }
+  ],
+  "replyChips": [
+    {
+      "text": "事实是支付回调偶发失败，修复+回归至少 5 个工作日；影响是周五客户承诺大概率落空。我想请你在两个选项里拍板。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "完整走完事实→影响→将进入诉求，符合主镜头。"
+    },
+    {
+      "text": "我准备了方案 A 完整修复后改期、方案 B 周五降级上线去掉支付新路径；你更倾向哪个对外口径？",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "option_framing",
+      "why": "带双选项上门，降低领导决策成本。"
+    },
+    {
+      "text": "联调又出问题了，你看怎么办？",
+      "phase": "opening",
+      "quality": "weak",
+      "frameworkId": "option_framing",
+      "why": "只抛问题不带事实量级与选项，易触发「没方案」雷区。"
+    },
+    {
+      "text": "方案 A：延一周保完整功能；方案 B：按期降级交付。核心风险是现在不定，销售会继续按周五对外说。",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "option_framing",
+      "why": "利弊并列 + 点明不定的影响。"
+    },
+    {
+      "text": "我需要你确认：对外口径谁统一、截止日期改到哪一天。",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "诉求具体可答应，便于锁定结果分。"
+    },
+    {
+      "text": "反正都怪第三方，不是我们的问题。",
+      "phase": "mid",
+      "quality": "weak",
+      "frameworkId": "fact_impact_ask",
+      "why": "评价式甩锅，踩 blame_others。"
+    },
+    {
+      "text": "我理解你担心对外说法。我们先对事实：回调失败可复现、影响面是新支付路径；我不是在甩锅，是要你选一个可对外讲的方案。",
+      "phase": "deescalate",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "先对齐对方顾虑再回事实，降对抗。"
+    },
+    {
+      "text": "请确认选 A 还是 B，以及明天我同步给销售的口径原文。",
+      "phase": "closing",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "封闭问题收束，满足「明确答复」成功标准。"
+    },
+    {
+      "text": "那我们是否就「改期 + 统一口径」达成一致？我复述后你改。",
+      "phase": "closing",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "复述共识，降低误解。"
     }
   ],
   "openingLine": "你说有事？支付联调那边是不是又出问题了？直说影响。",
-  "tags": ["汇报", "延期", "坏消息"]
+  "tags": ["汇报", "延期", "坏消息", "事实-影响-诉求"]
 }

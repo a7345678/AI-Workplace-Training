@@ -29,9 +29,19 @@ class DebriefScreen extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             '引擎：${report.engineMode} · 终态情绪：${report.finalEmotion.labelZh}'
-            '${report.hintUsageCount > 0 ? ' · 提示×${report.hintUsageCount}' : ''}',
+            '${report.hintUsageCount > 0 ? ' · 提示×${report.hintUsageCount}' : ''}'
+            '${report.scene.primaryFramework != null ? ' · ${report.scene.primaryFramework!.name}' : ''}',
             style: theme.textTheme.bodySmall,
           ),
+          if (report.scene.debriefLens.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              report.scene.debriefLens,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.primary,
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           Row(
             children: [

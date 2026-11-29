@@ -14,10 +14,71 @@
   "roleGoal": "把主责推到技术校验缺失，减轻自己的绩效影响。",
   "userGoal": "澄清事实与责任边界，推动可执行的改进项（校验/流程），避免情绪对骂。",
   "emotionBaseline": "defensive",
+  "frameworks": [
+    {
+      "id": "nvc",
+      "name": "非暴力沟通",
+      "nameEn": "NVC",
+      "summary": "观察（时间线/操作/文档）→ 感受/需要（要公平复盘与改进）→ 请求（共同改进项），避免评价式对骂。"
+    },
+    {
+      "id": "issue_not_person",
+      "name": "对事不对人",
+      "nameEn": "Issue vs person",
+      "summary": "澄清系统边界与操作责任，不揽全责也不人身攻击。"
+    }
+  ],
+  "primaryFrameworkId": "nvc",
+  "primerLens": "本场主练 NVC：用可观察时间线澄清，不评价人格；提出双方改进请求，既不揽全责也不对骂。",
+  "debriefLens": "复盘镜头：NVC / 对事不对人。检查是否对骂、是否不辨是非全盘揽责。",
   "successCriteria": [
-    "用事实时间线澄清操作与系统边界",
-    "提出双方都能接受的改进动作",
-    "复盘结论不落成单方面甩锅"
+    {
+      "text": "用可观察事实时间线澄清操作与系统边界",
+      "frameworkId": "nvc",
+      "anchorId": "observation"
+    },
+    {
+      "text": "提出双方都能接受的改进动作",
+      "frameworkId": "nvc",
+      "anchorId": "joint_request"
+    },
+    {
+      "text": "复盘结论不落成单方面甩锅",
+      "frameworkId": "issue_not_person",
+      "anchorId": "balanced_owner"
+    }
+  ],
+  "assessmentAnchors": [
+    {
+      "id": "observation",
+      "label": "观察陈述",
+      "frameworkId": "nvc",
+      "dimension": "clarity",
+      "goodLooksLike": "时间线、谁操作、文档如何写",
+      "weakLooksLike": "「你自己蠢」式评价",
+      "positiveSignals": ["事实", "时间线", "操作", "文档", "开关", "观察"],
+      "negativeSignals": ["你自己蠢", "睁眼说瞎话"]
+    },
+    {
+      "id": "joint_request",
+      "label": "共同请求",
+      "frameworkId": "nvc",
+      "dimension": "empathy",
+      "goodLooksLike": "校验+流程改进双方动作",
+      "weakLooksLike": "只要求对方认错",
+      "positiveSignals": ["改进", "校验", "流程", "建议", "一起"],
+      "negativeSignals": ["别甩锅给我"]
+    },
+    {
+      "id": "balanced_owner",
+      "label": "责任边界",
+      "frameworkId": "issue_not_person",
+      "dimension": "boundaries",
+      "goodLooksLike": "操作主责与系统改进分开写",
+      "weakLooksLike": "「全怪我」揽责",
+      "positiveSignals": ["边界", "主责", "纪要", "分别"],
+      "negativeSignals": ["都是我们的错", "技术背锅就行"]
+    }
   ],
   "landmines": [
     {
@@ -25,16 +86,69 @@
       "description": "对骂式反击",
       "triggers": ["你自己蠢", "别甩锅给我", "你操作有问题还怪我", "睁眼说瞎话"],
       "reaction": "激动：你看！技术就是这个态度！我要升级投诉。",
-      "emotionShift": "impatient"
+      "emotionShift": "impatient",
+      "frameworkViolation": "NVC 禁止评价/道德指控；对骂升级冲突。"
     },
     {
       "id": "full_own",
       "description": "不辨是非全盘揽责",
       "triggers": ["都是我们的错", "对不起全怪我", "技术背锅就行"],
       "reaction": "（评估：边界失败）那行，会议纪要就写技术主责。",
-      "emotionShift": "compromising"
+      "emotionShift": "compromising",
+      "frameworkViolation": "讨好式揽责破坏边界与真实改进。"
+    }
+  ],
+  "replyChips": [
+    {
+      "text": "我们先做观察、不贴标签：昨夜是后台配置触发叠加；技术侧开关文档写明风险。我需要的是公平复盘，而不是单方主责。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "nvc",
+      "why": "观察 + 需要，避免评价。"
+    },
+    {
+      "text": "建议改进：运营侧二次确认流程 + 技术侧加拦截校验。你看这两条能否写进纪要？",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "nvc",
+      "why": "具体双方请求，推动向前。"
+    },
+    {
+      "text": "你自己蠢还甩锅，睁眼说瞎话。",
+      "phase": "opening",
+      "quality": "weak",
+      "frameworkId": "nvc",
+      "why": "评价式对骂，踩 counter_attack。"
+    },
+    {
+      "text": "操作责任与系统改进可以分开写：配置由操作方确认，校验缺失由技术排期补。这样复盘才对事不对人。",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "issue_not_person",
+      "why": "边界清晰，避免单方甩锅。"
+    },
+    {
+      "text": "都是我们的错，技术背锅就行。",
+      "phase": "mid",
+      "quality": "weak",
+      "frameworkId": "issue_not_person",
+      "why": "全盘揽责，踩 full_own。"
+    },
+    {
+      "text": "我理解你担心绩效。我不是在攻击你，是想把可观察事实和改进动作说清楚。",
+      "phase": "deescalate",
+      "quality": "strong",
+      "frameworkId": "nvc",
+      "why": "共情需要 + 拉回观察/请求。"
+    },
+    {
+      "text": "请确认纪要：事实时间线、操作与系统边界、双方改进项——不写单方甩锅结论。",
+      "phase": "closing",
+      "quality": "strong",
+      "frameworkId": "nvc",
+      "why": "封闭确认成功标准。"
     }
   ],
   "openingLine": "我说句公道话：要是系统有拦截，昨晚根本不会出事。这能怪运营吗？",
-  "tags": ["甩锅", "复盘", "冲突"]
+  "tags": ["甩锅", "复盘", "NVC"]
 }

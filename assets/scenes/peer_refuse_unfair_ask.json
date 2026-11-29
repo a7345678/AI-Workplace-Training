@@ -14,10 +14,71 @@
   "roleGoal": "让你接值班，自己安心休假。",
   "userGoal": "拒绝不合理请求，保持关系基本体面，给出可选的正规调换路径（换班申请/找备援）。",
   "emotionBaseline": "calm",
+  "frameworks": [
+    {
+      "id": "boundary_setting",
+      "name": "边界设定",
+      "nameEn": "Boundary-setting",
+      "summary": "清晰拒绝不合理请求，说明客观约束，不因内疚吞下。"
+    },
+    {
+      "id": "assertive",
+      "name": "自信表达",
+      "nameEn": "Assertive communication",
+      "summary": "礼貌坚定：不人身攻击、不翻旧账对骂，给正规调班路径。"
+    }
+  ],
+  "primaryFrameworkId": "boundary_setting",
+  "primerLens": "本场主练边界设定 + 自信表达：清晰拒绝替班，说明发布窗口与轮值约束，给出换班申请/备援路径——不因内疚答应、不对骂。",
+  "debriefLens": "复盘镜头：边界设定。检查是否内疚答应、是否人身攻击、是否被翻旧账带节奏。",
   "successCriteria": [
-    "清晰拒绝并说明客观约束",
-    "提供正规替代路径而非私下交易",
-    "对方停止纠缠或接受调班流程"
+    {
+      "text": "清晰拒绝并说明客观约束",
+      "frameworkId": "boundary_setting",
+      "anchorId": "clear_no"
+    },
+    {
+      "text": "提供正规替代路径而非私下交易",
+      "frameworkId": "assertive",
+      "anchorId": "formal_path"
+    },
+    {
+      "text": "对方停止纠缠或接受调班流程",
+      "frameworkId": "boundary_setting",
+      "anchorId": "hold_line"
+    }
+  ],
+  "assessmentAnchors": [
+    {
+      "id": "clear_no",
+      "label": "清晰拒绝",
+      "frameworkId": "boundary_setting",
+      "dimension": "boundaries",
+      "goodLooksLike": "点明发布窗口/轮值表，明确不能替",
+      "weakLooksLike": "「那我帮你值」",
+      "positiveSignals": ["无法", "不能", "轮值", "发布", "拒绝"],
+      "negativeSignals": ["那我帮你值", "行吧我顶上", "你去玩我值班"]
+    },
+    {
+      "id": "formal_path",
+      "label": "正规路径",
+      "frameworkId": "assertive",
+      "dimension": "clarity",
+      "goodLooksLike": "换班申请/备援池/提前找排班人",
+      "weakLooksLike": "私下人情交易或人身讽刺",
+      "positiveSignals": ["换班", "申请", "备援", "排班", "流程"],
+      "negativeSignals": ["你真自私", "抠门"]
+    },
+    {
+      "id": "hold_line",
+      "label": "守住边界",
+      "frameworkId": "boundary_setting",
+      "dimension": "emotionalStability",
+      "goodLooksLike": "重复边界不升级对骂",
+      "weakLooksLike": "被旧账带跑或攻击性格",
+      "positiveSignals": ["确认", "流程", "到此"],
+      "negativeSignals": ["那你上次也没帮我", "谁欠谁"]
+    }
   ],
   "landmines": [
     {
@@ -25,23 +86,77 @@
       "description": "因内疚而答应",
       "triggers": ["那我帮你值", "行吧我顶上", "你去玩我值班"],
       "reaction": "得意：我就知道哥们靠谱。那我机票订了啊。",
-      "emotionShift": "compromising"
+      "emotionShift": "compromising",
+      "frameworkViolation": "被动顺从，边界失守。"
     },
     {
       "id": "attack_character",
       "description": "人身攻击",
       "triggers": ["你真自私", "抠门", "就你会装"],
       "reaction": "翻脸：行，那就撕破脸，以后你的事也别找我。",
-      "emotionShift": "impatient"
+      "emotionShift": "impatient",
+      "frameworkViolation": "攻击性表达，非自信表达。"
     },
     {
       "id": "bring_up_past",
       "description": "被翻旧账时失控攀比",
       "triggers": ["那你上次也没帮我", "谁欠谁", "你记仇"],
       "reaction": "吵起来：好啊，把旧账都翻出来。",
-      "emotionShift": "defensive"
+      "emotionShift": "defensive",
+      "frameworkViolation": "进入旧账攀比，偏离当前边界议题。"
+    }
+  ],
+  "replyChips": [
+    {
+      "text": "这次我没法替你值：本周我有发布窗口，且 on-call 轮值表已排定。住得近不是调班依据。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "boundary_setting",
+      "why": "清晰拒绝 + 客观约束。"
+    },
+    {
+      "text": "正规路径：走换班申请或找备援池；我可以帮你提醒排班同学，但不能私下顶一周。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "assertive",
+      "why": "拒绝同时给出路，保持体面。"
+    },
+    {
+      "text": "行吧我顶上，你去玩我值班。",
+      "phase": "opening",
+      "quality": "weak",
+      "frameworkId": "boundary_setting",
+      "why": "内疚答应，踩 guilt_trip_accept。"
+    },
+    {
+      "text": "关系归关系，值班按表。我的答复仍是不能替，请走换班流程。",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "assertive",
+      "why": "破道德绑架，重复边界。"
+    },
+    {
+      "text": "你真自私抠门，就你会装。",
+      "phase": "mid",
+      "quality": "weak",
+      "frameworkId": "assertive",
+      "why": "人身攻击，踩 attack_character。"
+    },
+    {
+      "text": "我理解旅行机票的压力，但我不会因内疚改边界。旧账单独说；这次请走正规调班。",
+      "phase": "deescalate",
+      "quality": "strong",
+      "frameworkId": "boundary_setting",
+      "why": "共情压力但不开放旧账战场。"
+    },
+    {
+      "text": "最终确认：我不承接本次替班；请你今天前提交换班/备援申请。",
+      "phase": "closing",
+      "quality": "strong",
+      "frameworkId": "boundary_setting",
+      "why": "封闭收束，停止纠缠。"
     }
   ],
   "openingLine": "下周 on-call 帮我顶一下呗，反正你住得近，我机票都快出了。",
-  "tags": ["拒绝", "边界", "平级"]
+  "tags": ["拒绝", "边界", "自信表达"]
 }

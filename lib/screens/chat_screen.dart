@@ -143,7 +143,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> _showHint() async {
     if (!widget.hintsEnabled) return;
     setState(() => _session.hintUsageCount += 1);
-    await showFrameworkHintSheet(context);
+    await showFrameworkHintSheet(context, scene: widget.scene);
   }
 
   void _scrollToEnd() {

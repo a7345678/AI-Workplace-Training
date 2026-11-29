@@ -23,7 +23,11 @@ SceneConfig _sampleScene() {
     roleGoal: '拿到方案',
     userGoal: '说清风险并要答复',
     emotionBaseline: EmotionState.questioning,
-    successCriteria: const ['说明风险', '给出方案', '明确答复'],
+    successCriteria: const [
+      SuccessCriterion(text: '说明风险'),
+      SuccessCriterion(text: '给出方案'),
+      SuccessCriterion(text: '明确答复'),
+    ],
     landmines: const [
       Landmine(
         id: 'blame_others',
@@ -31,9 +35,18 @@ SceneConfig _sampleScene() {
         triggers: ['都怪', '不是我的问题'],
         reaction: '先别急着怪别人',
         emotionShift: EmotionState.defensive,
+        frameworkViolation: '违反事实-影响-诉求：把观察换成甩锅评价。',
       ),
     ],
     openingLine: '直说影响。',
+    frameworks: const [
+      FrameworkRef(
+        id: 'fact_impact_ask',
+        name: '事实-影响-诉求',
+        summary: '事实 → 影响 → 诉求',
+      ),
+    ],
+    primaryFrameworkId: 'fact_impact_ask',
   );
 }
 
@@ -85,6 +98,6 @@ void main() {
     expect(report.outcomeScore, greaterThan(0));
     expect(report.radar.values.length, 5);
     expect(report.annotations, isNotEmpty);
-    expect(report.actionPlan, isNotEmpty);
+    expect(report.actionPlan, contains('事实-影响-诉求'));
   });
 }

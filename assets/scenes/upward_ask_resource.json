@@ -14,10 +14,71 @@
   "roleGoal": "避免盲目加人；如果加人，要确保有清晰交付物和归还时间。",
   "userGoal": "用事实说明缺口与风险，提出明确的人天需求与交付物，争取批准或可接受的替代方案。",
   "emotionBaseline": "calm",
+  "frameworks": [
+    {
+      "id": "desc",
+      "name": "DESC",
+      "nameEn": "Describe-Express-Specify-Consequence",
+      "summary": "描述现状与数据 → 表达风险关切 → 具体请求（人/天/产出）→ 说明不批的后果与可替代路径。"
+    },
+    {
+      "id": "fact_impact_ask",
+      "name": "事实-影响-诉求",
+      "nameEn": "Fact-Impact-Ask",
+      "summary": "用压测事实支撑影响，再提可审批的具体诉求。"
+    }
+  ],
+  "primaryFrameworkId": "desc",
+  "primerLens": "本场主练 DESC：用压测数据描述缺口，表达大促风险，具体到「谁、几天、交付什么」，并说清不批的后果/替代。",
+  "debriefLens": "复盘镜头：DESC。检查是否情绪化哀求、需求是否有边界、有无数据支撑。",
   "successCriteria": [
-    "量化说明不加支援的风险",
-    "明确需求时长、技能画像与产出",
-    "得到批准、部分批准或书面替代方案之一"
+    {
+      "text": "用数据量化不加支援的风险（Describe + Consequence）",
+      "frameworkId": "desc",
+      "anchorId": "quantified_risk"
+    },
+    {
+      "text": "明确需求时长、技能画像与交付物（Specify）",
+      "frameworkId": "desc",
+      "anchorId": "specific_ask"
+    },
+    {
+      "text": "得到批准、部分批准或书面替代方案之一",
+      "frameworkId": "fact_impact_ask",
+      "anchorId": "decision_locked"
+    }
+  ],
+  "assessmentAnchors": [
+    {
+      "id": "quantified_risk",
+      "label": "量化风险",
+      "frameworkId": "desc",
+      "dimension": "clarity",
+      "goodLooksLike": "引用压测 QPS、大促时间窗等数字",
+      "weakLooksLike": "「太累了」「扛不住」式情绪诉求",
+      "positiveSignals": ["压测", "QPS", "风险", "大促", "数据", "峰值"],
+      "negativeSignals": ["求求你", "太累了", "帮帮忙"]
+    },
+    {
+      "id": "specific_ask",
+      "label": "具体请求",
+      "frameworkId": "desc",
+      "dimension": "clarity",
+      "goodLooksLike": "缓存向后端、约两周、交付物写清",
+      "weakLooksLike": "「多派几个人」「先借着再说」",
+      "positiveSignals": ["两周", "缓存", "交付", "人天", "归还"],
+      "negativeSignals": ["随便谁", "多久都行", "多派几"]
+    },
+    {
+      "id": "decision_locked",
+      "label": "锁定答复",
+      "frameworkId": "fact_impact_ask",
+      "dimension": "clarity",
+      "goodLooksLike": "请对方批/部分批/给替代，并确认时间",
+      "weakLooksLike": "恐吓「必炸」或不求答复",
+      "positiveSignals": ["批准", "确认", "是否", "替代"],
+      "negativeSignals": ["后果自负", "肯定挂"]
+    }
   ],
   "landmines": [
     {
@@ -25,23 +86,84 @@
       "description": "情绪化哀求而非论证",
       "triggers": ["求求你", "太累了", "真的扛不住了", "帮帮忙吧"],
       "reaction": "平静但疏离：情绪我理解，但资源审批看的是风险和产出，你重新组织一下。",
-      "emotionShift": "questioning"
+      "emotionShift": "questioning",
+      "frameworkViolation": "违反 DESC：跳过 Describe/Specify，用情绪替代论证。"
     },
     {
       "id": "open_ended_headcount",
       "description": "需求含糊无边界",
       "triggers": ["多派几个人", "随便谁都行", "先借着再说", "多久都行"],
       "reaction": "防御：这种开口我没法批。你到底要谁、几天、交付什么？",
-      "emotionShift": "defensive"
+      "emotionShift": "defensive",
+      "frameworkViolation": "违反 Specify：请求不可审批、无归还边界。"
     },
     {
       "id": "threaten_fail",
       "description": "用失败恐吓领导",
       "triggers": ["肯定挂", "大促必炸", "你看着办", "后果自负"],
       "reaction": "不耐烦：恐吓没用。把压测数据和方案放桌上。",
-      "emotionShift": "impatient"
+      "emotionShift": "impatient",
+      "frameworkViolation": "Consequence 应陈述可验证风险，不是威胁或甩锅式恐吓。"
+    }
+  ],
+  "replyChips": [
+    {
+      "text": "压测显示峰值 QPS 撑不住现网配置；大促还有三周。我想申请一名熟悉缓存的后端支援两周，交付是缓存改造与压测达标报告。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "desc",
+      "why": "Describe + Specify 齐全，便于审批。"
+    },
+    {
+      "text": "不批的后果是大促窗口内性能风险无法收敛；若不能加人，我需要你确认可接受的降级范围或砍需求清单。",
+      "phase": "opening",
+      "quality": "strong",
+      "frameworkId": "desc",
+      "why": "Consequence + 替代路径，不是恐吓。"
+    },
+    {
+      "text": "求求你多派几个人吧，我们真的扛不住了。",
+      "phase": "opening",
+      "quality": "weak",
+      "frameworkId": "desc",
+      "why": "情绪化 + 无边界，踩 emotional_plea / open_ended。"
+    },
+    {
+      "text": "具体请求：缓存向后端 1 人 × 10 个工作日；产出：热点 key 改造、压测报告、归还日写进排期。你能否批准或给部分批准？",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "desc",
+      "why": "Specify 到可签字粒度。"
+    },
+    {
+      "text": "我理解资源池紧张。事实是压测缺口在缓存层；影响是大促峰值；诉求是两周支援或书面降级方案二选一。",
+      "phase": "mid",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "事实-影响-诉求压缩版，补强论证。"
+    },
+    {
+      "text": "不借人的话大促必炸，你看着办。",
+      "phase": "mid",
+      "quality": "weak",
+      "frameworkId": "desc",
+      "why": "恐吓式 Consequence，踩 threaten_fail。"
+    },
+    {
+      "text": "我不是在施压，是把数据和选项摊开。你更倾向批人，还是确认降级清单？",
+      "phase": "deescalate",
+      "quality": "strong",
+      "frameworkId": "desc",
+      "why": "降调 + 双路径封闭问题。"
+    },
+    {
+      "text": "请确认：批准两周支援 / 部分批准 / 书面替代，三选一，我好同步排期。",
+      "phase": "closing",
+      "quality": "strong",
+      "frameworkId": "fact_impact_ask",
+      "why": "锁定可记录决策。"
     }
   ],
   "openingLine": "听说你要借人？先说清楚：缺什么能力、缺多久、不借会怎样。",
-  "tags": ["资源", "向上争取"]
+  "tags": ["资源", "向上争取", "DESC"]
 }

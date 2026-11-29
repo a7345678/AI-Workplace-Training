@@ -35,6 +35,18 @@ void main() {
       expect(scene.successCriteria, isNotEmpty);
       expect(scene.landmines, isNotEmpty);
       expect(scene.openingLine.isNotEmpty, true);
+      expect(scene.frameworks, isNotEmpty);
+      expect(scene.primaryFrameworkId, isNotNull);
+      expect(scene.primerLens, isNotEmpty);
+      expect(scene.debriefLens, isNotEmpty);
+      expect(scene.assessmentAnchors, isNotEmpty);
+      expect(scene.replyChips.where((c) => c.quality == ReplyChipQuality.strong),
+          isNotEmpty);
+      expect(scene.replyChips.any((c) => c.why.isNotEmpty), isTrue);
+      expect(
+        scene.landmines.every((l) => (l.frameworkViolation ?? '').isNotEmpty),
+        isTrue,
+      );
     }
   });
 }
